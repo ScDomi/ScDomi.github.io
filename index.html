@@ -238,29 +238,29 @@ default: suspicious
       <div class="lc-compact">
         <div class="lc-hero-row">
           <div class="lc-top-badge">
-            <span class="lc-top-pct" id="lc-top-pct">Top 0.5%</span>
-            <span class="lc-top-label">globally ranked · LeetCode</span>
+            <span class="lc-top-pct" id="lc-top-pct">verified</span>
+            <span class="lc-top-label">current solved profile · LeetCode</span>
           </div>
           <div class="lc-stat-pair">
             <div class="lc-stat-tile">
-              <span class="lc-count" id="lc-total">1964</span>
+              <span class="lc-count" id="lc-total">645</span>
               <span class="lc-tile-label">problems solved</span>
             </div>
             <div class="lc-stat-tile">
-              <span class="lc-rank-value" id="lc-rank">#3,237</span>
-              <span class="lc-tile-label">global rank</span>
+              <span class="lc-rank-value" id="lc-rank">live</span>
+              <span class="lc-tile-label">global rank when available</span>
             </div>
           </div>
         </div>
         <div class="lc-difficulty-row">
-          <span class="lc-chip easy"><b id="lc-easy">419</b>&nbsp;Easy</span>
-          <span class="lc-chip medium"><b id="lc-medium">770</b>&nbsp;Medium</span>
-          <span class="lc-chip hard"><b id="lc-hard">775</b>&nbsp;Hard</span>
+          <span class="lc-chip easy"><b id="lc-easy">68</b>&nbsp;Easy</span>
+          <span class="lc-chip medium"><b id="lc-medium">342</b>&nbsp;Medium</span>
+          <span class="lc-chip hard"><b id="lc-hard">235</b>&nbsp;Hard</span>
         </div>
         <div class="lc-bar" aria-hidden="true">
-          <div class="lc-bar-seg easy" style="width:21.3%"></div>
-          <div class="lc-bar-seg medium" style="width:39.2%"></div>
-          <div class="lc-bar-seg hard" style="width:39.5%"></div>
+          <div class="lc-bar-seg easy" style="width:10.5%"></div>
+          <div class="lc-bar-seg medium" style="width:53.0%"></div>
+          <div class="lc-bar-seg hard" style="width:36.5%"></div>
         </div>
         <a class="lc-profile-link" href="https://leetcode.com/u/ScDomi/" target="_blank" rel="noreferrer">→ open profile</a>
       </div>
@@ -867,8 +867,8 @@ default: suspicious
       const medEl = document.getElementById('lc-medium');
       const hardEl = document.getElementById('lc-hard');
       if (!totalEl) return;
-      // Live fetch from alfa-leetcode-api; fall back to last-known values
-      const FALLBACK = { total:1964, easy:419, medium:770, hard:775 };
+      // Fetch live stats when available; fall back to the last verified profile values.
+      const FALLBACK = { total:645, easy:68, medium:342, hard:235 };
       let targets = { ...FALLBACK };
       let animated = false;
       const easeOutQuad = t => t * (2 - t);
@@ -903,7 +903,9 @@ default: suspicious
             const topPctEl = document.getElementById('lc-top-pct');
             if (topPctEl && d.ranking) {
               const pct = d.ranking / 700000 * 100;
-              topPctEl.textContent = 'Top ' + (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + '%';
+              topPctEl.textContent = pct < 0.1
+                ? 'Top <0.1%'
+                : 'Top ' + (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + '%';
             }
           }
         } catch (_) { /* network error or timeout — use fallback */ }

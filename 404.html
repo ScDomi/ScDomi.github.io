@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 / signal lost / scryx</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/assets/style.css?v=philosophy-remaster-1" />
+  <style>
+    .lost-signal{min-height:100svh;display:grid;place-items:center;padding:clamp(1.25rem,4vw,4rem);position:relative;overflow:hidden}
+    .lost-signal::before{content:"404";position:absolute;font:800 clamp(10rem,40vw,38rem)/.75 "Bricolage Grotesque",sans-serif;letter-spacing:-.1em;color:rgba(172,134,255,.035);transform:translateX(-.04em);pointer-events:none}
+    .lost-panel{width:min(760px,100%);position:relative;padding:clamp(1.5rem,5vw,4rem);border:1px solid rgba(216,199,255,.16);border-radius:28px;background:rgba(4,3,8,.62);backdrop-filter:blur(20px);box-shadow:0 40px 140px rgba(0,0,0,.58),0 0 90px rgba(166,115,255,.08)}
+    .lost-code{display:block;color:#8fdcff;font:700 .72rem/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.16em;margin-bottom:1.2rem}
+    .lost-panel h1{margin:0;color:#f4f1ff;font-size:clamp(3.2rem,10vw,7.5rem);line-height:.84;letter-spacing:-.075em}
+    .lost-panel p{max-width:48ch;margin:1.4rem 0 2rem;color:#cfc8dd;font-size:clamp(.95rem,2vw,1.08rem);line-height:1.65}
+    .lost-actions{display:flex;flex-wrap:wrap;gap:.7rem}.lost-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.75rem 1rem;border:1px solid rgba(216,199,255,.2);border-radius:13px;color:#f4f1ff;text-decoration:none;font:800 .7rem ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;background:rgba(255,255,255,.04)}
+    .lost-actions a:first-child{border-color:rgba(143,220,255,.42);background:linear-gradient(120deg,rgba(143,220,255,.15),rgba(166,115,255,.18))}.lost-actions a:hover{transform:translateY(-2px);border-color:#8fdcff}
+  </style>
+</head>
+<body class="home-scryx brain-interface active-lite">
+  <div class="scanline-layer" aria-hidden="true"></div>
+  <main class="lost-signal">
+    <section class="lost-panel" aria-labelledby="lost-title">
+      <code class="lost-code">scryx://route/not-found · signal lost</code>
+      <h1 id="lost-title">wrong surface.</h1>
+      <p>The route is gone, renamed, or never existed. The machine is fine. Step back into the visible system.</p>
+      <nav class="lost-actions" aria-label="Recovery routes">
+        <a href="/">return home</a>
+        <a href="/systems/">open systems</a>
+        <a href="/about/">about the machine</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
