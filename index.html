@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png" />
-  <link rel="stylesheet" href="assets/style.css?v=philosophy-remaster-1" />
+  <link rel="stylesheet" href="assets/style.css?v=signal-lens-2" />
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -101,7 +101,24 @@ default: suspicious
 
     </section>
 
-    <section class="wrap exploit-lab" aria-label="hacker interface lab">
+    <section class="wrap signal-lens-section" data-signal-lens data-signal-reveal aria-labelledby="signal-lens-title">
+      <div class="signal-lens-copy">
+        <p class="section-kicker">live signal / local compute</p>
+        <h2 id="signal-lens-title">move the lens. disturb the field.</h2>
+        <p>Pointer motion refracts the signal on desktop. On touch, drag to load momentum; tap or hold to discharge it.</p>
+      </div>
+      <div class="signal-lens-instrument">
+        <canvas tabindex="0" aria-label="Interactive signal lens. Move a pointer, drag on touch, or press Enter to create a signal burst."></canvas>
+        <div class="signal-lens-readout" aria-live="polite">
+          <span>mode <b data-lens-mode>initializing</b></span>
+          <span>velocity <b data-lens-velocity>000 u/s</b></span>
+          <span>nodes <b data-lens-nodes>00</b></span>
+        </div>
+        <span class="signal-lens-cue" aria-hidden="true">drag / hold / release</span>
+      </div>
+    </section>
+
+    <section class="wrap exploit-lab" data-signal-reveal aria-label="hacker interface lab">
       <div class="lab-head">
         <p class="section-kicker">brain interface</p>
         <h2>not a portfolio. a field of experiments.</h2>
@@ -127,7 +144,7 @@ default: suspicious
     </section>
 
 
-    <section id="brain-demo" class="wrap section brain-sim-demo" aria-label="human brain simulation demo">
+    <section id="brain-demo" class="wrap section brain-sim-demo" data-signal-reveal aria-label="human brain simulation demo">
       <div class="brain-sim-head">
         <p class="section-kicker">human brain simulation / demo</p>
         <h2>not a full brain. a tiny cognitive loop you can poke.</h2>
@@ -164,7 +181,7 @@ default: suspicious
     </section>
 
 
-    <section id="artifacts" class="wrap section showcase-section">
+    <section id="artifacts" class="wrap section showcase-section" data-signal-reveal>
       <div class="section-heading-row quiet-heading">
         <div>
           <p class="section-kicker">Artifacts</p>
@@ -230,7 +247,7 @@ default: suspicious
       </div>
     </section>
 
-    <section id="competitive" class="wrap section competitive-section">
+    <section id="competitive" class="wrap section competitive-section" data-signal-reveal>
       <div class="comp-head">
         <p class="section-kicker">competitive programming</p>
         <h2>code that runs under pressure.</h2>
@@ -266,7 +283,7 @@ default: suspicious
       </div>
     </section>
 
-    <section id="map" class="wrap section philosophy-stack">
+    <section id="map" class="wrap section philosophy-stack" data-signal-reveal>
       <div class="stack-head">
         <p class="section-kicker">operating logic</p>
         <h2>the loop behind the surface.</h2>
@@ -975,7 +992,8 @@ default: suspicious
       window.scryxConsent = stored || 'unset';
     })();
   </script>
-  <script src="assets/premium-interaction.js?v=mobile-no-flying-lights-1" defer></script>
+  <script src="assets/premium-interaction.js?v=signal-lens-1" defer></script>
+  <script src="assets/signal-lens.js?v=signal-lens-2" defer></script>
   <script src="assets/presence.js?v=presence-1"></script>
   <script src="assets/navigation.js?v=nav-maths-1"></script>
 </body>
