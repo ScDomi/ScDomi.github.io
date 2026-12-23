@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>scryx / ScDomi</title>
-  <meta name="description" content="scryx — interactive learning platform for mathematics, machine learning and deep learning. Real experiments: fractals, gradient descent, backpropagation, chaotic systems and 3D neural anatomy — built from scratch." />
+  <meta name="description" content="scryx is Domi’s research surface: artificial intelligence, computer systems, mathematics and algorithms examined through inspectable mechanisms and working evidence." />
   <meta property="og:title" content="scryx / ScDomi — inside, made visible" />
-  <meta property="og:description" content="Interactive experiments in mathematics, ML and deep learning: fractal explorer, live gradient descent, XOR backprop, attention mechanisms, Lorenz attractor, double pendulum, and 3D Drosophila brain neuropil. scryx / ScDomi." />
+  <meta property="og:description" content="Artificial intelligence, computer systems, mathematics and algorithms — approached by tracing assumptions, testing mechanisms and making evidence inspectable." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://scdomi.github.io/" />
   <meta property="og:image" content="https://scdomi.github.io/assets/brand/scryx-lockup.jpg" />
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png" />
-  <link rel="stylesheet" href="assets/style.css?v=signal-lens-2" />
+  <link rel="stylesheet" href="assets/style.css?v=identity-statement-1" />
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -41,11 +41,7 @@
     </div>
   </div>
   <div class="scanline-layer" aria-hidden="true"></div>
-  <div class="boot-overlay" id="boot-overlay" aria-hidden="true"><code id="boot-log"></code></div>
-  <div class="hack-hud" aria-hidden="true"><span>root@scryx</span><b id="hud-state">signal:clean</b><i>rules != truth</i></div>
   <div class="detail-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="breach-feed" aria-hidden="true"><span>syslog</span><b>trace / fork / verify</b><i>no gods, no defaults</i></div>
-  <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="open command palette">⌘ /</button>
   <div class="scroll-system" aria-hidden="true"><span></span><b id="scroll-percent">00</b></div>
   <header class="site-header glass-header scryx-nav-shell">
     <div class="wrap nav-row">
@@ -69,125 +65,67 @@
   <main>
     <section id="interface" class="wrap brain-hero">
       <div class="terminal-panel brain-terminal" aria-label="brain terminal">
-        <div class="term-top"><i></i><i></i><i></i><span>~/scryx/external_brain</span></div>
+        <div class="term-top"><i></i><i></i><i></i><span>~/scryx/research_surface</span></div>
         <pre><code id="live-terminal"><span class="dim">$</span> whoami
 ScDomi <span class="violet">// scryx</span>
 
-<span class="dim">$</span> ./open_head --private-layer
-mode: technical
-signal: curated
-noise: partially useful
+<span class="dim">$</span> inspect --assumptions
+systems         <span class="dim">→</span> mechanisms before labels
+models          <span class="dim">→</span> behavior before mythology
+data            <span class="dim">→</span> evidence before authority
+algorithms      <span class="dim">→</span> constraints made explicit
 
-<span class="dim">$</span> show evidence
-models          <span class="dim">→</span> thought made testable
-data            <span class="dim">→</span> patterns made visible
-interfaces      <span class="dim">→</span> ideas made navigable
-foundations     <span class="dim">→</span> rules underneath
-
-<span class="dim">$</span> live trace
-scroll: <span id="term-scroll">00</span>%
-focus: <span id="term-focus">surface</span>
-default: suspicious
-<span class="dim">↳</span> make the thought inspectable.</code></pre>
+<span class="dim">$</span> operating_position
+rules: editable
+defaults: provisional
+claims: inspectable
+<span class="dim">↳</span> understand the mechanism. then rewrite it.</code></pre>
       </div>
 
       <div class="brain-copy">
-        <p class="eyebrow">scryx / private layer, made public</p>
-        <h1>inside, made visible.</h1>
-        <p class="lead">Artificial intelligence, mathematics and creative computation — built to expose the structures beneath complex behavior.</p>
-        <div class="interface-readout"><span>intelligence: open question</span><span>mathematics: executable</span><span>complexity: observed</span></div>
-        <div class="hero-entry-row"><a class="hero-entry" href="/systems/">enter systems lab <span aria-hidden="true">↗</span></a><a class="hero-entry secondary" href="#artifacts">view artifacts <span aria-hidden="true">↓</span></a></div>
+        <p class="eyebrow">scryx / research engineer · systems thinker</p>
+        <h1>inspect the rules beneath the result.</h1>
+        <p class="lead">I work across artificial intelligence, computer systems, mathematics and algorithms. The aim is not novelty on the surface; it is to understand what a system assumes, where it fails, and what becomes possible when those assumptions are rewritten.</p>
+        <div class="interface-readout"><span>mechanisms over mythology</span><span>evidence over authority</span><span>autonomy over dependence</span></div>
+        <div class="hero-entry-row"><a class="hero-entry" href="#position">read the position <span aria-hidden="true">↓</span></a><a class="hero-entry secondary" href="#artifacts">inspect the evidence <span aria-hidden="true">↓</span></a></div>
       </div>
 
     </section>
 
-    <section class="wrap signal-lens-section" data-signal-lens data-signal-reveal aria-labelledby="signal-lens-title">
-      <div class="signal-lens-copy">
-        <p class="section-kicker">live signal / local compute</p>
-        <h2 id="signal-lens-title">move the lens. disturb the field.</h2>
-        <p>Pointer motion refracts the signal on desktop. On touch, drag to load momentum; tap or hold to discharge it.</p>
+    <section id="position" class="wrap section position-section" data-signal-reveal>
+      <div class="position-statement">
+        <p class="section-kicker">position / doctrine</p>
+        <blockquote class="identity-doctrine">rules are defaults, not truth.</blockquote>
+        <p class="position-lead">A model, metric, interface or institution is not neutral because it is familiar. Every system embeds choices about what may be observed, optimized, ignored and controlled. My work begins by making those choices visible.</p>
       </div>
-      <div class="signal-lens-instrument">
-        <canvas tabindex="0" aria-label="Interactive signal lens. Move a pointer, drag on touch, or press Enter to create a signal burst."></canvas>
-        <div class="signal-lens-readout" aria-live="polite">
-          <span>mode <b data-lens-mode>initializing</b></span>
-          <span>velocity <b data-lens-velocity>000 u/s</b></span>
-          <span>nodes <b data-lens-nodes>00</b></span>
-        </div>
-        <span class="signal-lens-cue" aria-hidden="true">drag / hold / release</span>
+      <div class="position-notes" aria-label="research position">
+        <p><span>01</span><strong>Abstractions are instruments.</strong> Useful when they compress reality; dangerous when they replace it.</p>
+        <p><span>02</span><strong>Intelligence requires inspection.</strong> Outputs matter, but representations, objectives, data and failure modes matter more.</p>
+        <p><span>03</span><strong>Understanding should increase autonomy.</strong> A system is better when its mechanisms can be questioned, adapted and owned.</p>
       </div>
     </section>
 
-    <section class="wrap exploit-lab" data-signal-reveal aria-label="hacker interface lab">
-      <div class="lab-head">
-        <p class="section-kicker">brain interface</p>
-        <h2>not a portfolio. a field of experiments.</h2>
-        <p>scryx connects artificial intelligence, mathematics, algorithms and creative technology through one recurring question: what emerges when formal rules are allowed to become worlds? Start with the <a href="/systems/">Systems Lab</a>, then move through <a href="/maths/">Maths</a>, <a href="/ml/">ML</a> and <a href="/dl/">DL</a>.</p>
+    <section class="wrap section domains-section" data-signal-reveal aria-labelledby="domains-title">
+      <div class="domains-intro">
+        <p class="section-kicker">domains of work</p>
+        <h2 id="domains-title">one inquiry, across several layers.</h2>
+        <p>The domains change; the method does not. Move from formal structure to implementation, from implementation to observed behavior, and from behavior back to the assumptions that produced it.</p>
       </div>
-      <div class="lab-grid">
-        <article class="lab-panel lab-visual">
-          <span class="panel-label">signal texture</span>
-          <div class="net-viz"><i></i><i></i><i></i><i></i><i></i><b></b></div>
-          <small>signal field / no user data / aesthetic only</small>
-        </article>
-        <article class="lab-panel lab-terminal">
-          <span class="panel-label">method</span>
-          <code>open thought --make visible<br>trace pattern --until repeatable<br>test rule --against default<br>ship artifact --not just opinion<br><em>status: strange, but inspectable</em></code>
-        </article>
-        <article class="lab-panel lab-keycard">
-          <span class="panel-label">access card</span>
-          <h3>scryxOS</h3>
-          <p>A lens for the same obsession: make the invisible structure navigable. Press <kbd>⌘ /</kbd>.</p>
-          <div class="key-lines"><i></i><i></i><i></i><i></i></div>
-        </article>
+      <div class="domain-ledger">
+        <a href="/systems/"><span>systems</span><strong>architectures, interfaces, distributed behavior</strong><em>trace dependencies and failure boundaries</em></a>
+        <a href="/ml/"><span>machine learning</span><strong>data, objectives, evaluation, generalization</strong><em>separate measured behavior from model mythology</em></a>
+        <a href="/dl/"><span>deep learning</span><strong>representations, optimization, attention, control</strong><em>make learned mechanisms navigable</em></a>
+        <a href="/maths/"><span>mathematics</span><strong>dynamics, geometry, probability, computation</strong><em>turn formal rules into observable systems</em></a>
       </div>
     </section>
-
-
-    <section id="brain-demo" class="wrap section brain-sim-demo" data-signal-reveal aria-label="human brain simulation demo">
-      <div class="brain-sim-head">
-        <p class="section-kicker">human brain simulation / demo</p>
-        <h2>not a full brain. a tiny cognitive loop you can poke.</h2>
-        <p>This is the honest version: no fake 86-billion-neuron cosplay. It is a small spiking-style network with memory, attention, planning and feedback — a toy model of the loop behind an external cortex.</p>
-      </div>
-      <div class="brain-sim-grid">
-        <div class="brain-sim-stage">
-          <canvas id="brain-sim-canvas" aria-label="interactive neural network demo"></canvas>
-          <div class="brain-sim-readout" aria-live="polite">
-            <span>mode</span><b id="brain-mode">idle cortex</b>
-            <span>active neurons</span><b id="brain-active">000</b>
-            <span>synaptic flow</span><b id="brain-flow">0.00</b>
-          </div>
-        </div>
-        <div class="brain-sim-panel">
-          <div class="brain-sim-card">
-            <span>truth check</span>
-            <p>A real human brain is ~86B neurons and ~100T synapses. This page simulates the <em>idea</em>: signals compete, memory biases the next thought, feedback changes the path.</p>
-          </div>
-          <div class="brain-sim-controls" role="group" aria-label="brain simulation controls">
-            <button type="button" data-brain-pulse="perception">perception spike</button>
-            <button type="button" data-brain-pulse="memory">memory recall</button>
-            <button type="button" data-brain-pulse="planning">planning loop</button>
-            <button type="button" data-brain-pulse="feedback">feedback shock</button>
-          </div>
-          <div class="brain-sim-stack">
-            <span><b>perception</b><i>incoming signal</i></span>
-            <span><b>memory</b><i>weighted context</i></span>
-            <span><b>planning</b><i>next action search</i></span>
-            <span><b>feedback</b><i>rule update</i></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <section id="artifacts" class="wrap section showcase-section" data-signal-reveal>
       <div class="section-heading-row quiet-heading">
         <div>
-          <p class="section-kicker">Artifacts</p>
-          <h2>artifacts from the private layer.</h2>
+          <p class="section-kicker">selected evidence</p>
+          <h2>claims that had to survive contact with reality.</h2>
         </div>
-        <p class="section-note">Each card is a proof crumb: what the thought became when it had to run, render, or explain itself.</p>
+        <p class="section-note">A small set of public artifacts: research, models, analyses and algorithmic work. The portfolio is the residue of the method, not the premise.</p>
       </div>
 
       <div class="artifact-field-shell">
@@ -249,8 +187,8 @@ default: suspicious
 
     <section id="competitive" class="wrap section competitive-section" data-signal-reveal>
       <div class="comp-head">
-        <p class="section-kicker">competitive programming</p>
-        <h2>code that runs under pressure.</h2>
+        <p class="section-kicker">algorithmic practice</p>
+        <h2>fluency under explicit constraints.</h2>
       </div>
       <div class="lc-compact">
         <div class="lc-hero-row">
@@ -285,20 +223,20 @@ default: suspicious
 
     <section id="map" class="wrap section philosophy-stack" data-signal-reveal>
       <div class="stack-head">
-        <p class="section-kicker">operating logic</p>
-        <h2>the loop behind the surface.</h2>
-        <p>No random aesthetic board. scryx follows the same loop: notice the surface, trace the pattern, test the rule, turn the result into an artifact.</p>
+        <p class="section-kicker">operating method</p>
+        <h2>from suspicion to evidence.</h2>
+        <p>Serious work is not a posture. It is a repeatable movement from observation to mechanism, intervention and proof.</p>
         <blockquote class="default-doctrine">
           <span>core doctrine</span>
           <strong>rules are defaults,<br>not truth.</strong>
-          <p>Defaults are useful until they hide the system. Then I open the box.</p>
+          <p>Defaults are starting points. When they stop matching reality, they become hypotheses to test—not commands to obey.</p>
         </blockquote>
       </div>
       <div class="stack-grid" aria-label="scryx operating loop">
-        <article><span>01</span><strong>surface</strong><p>Look at the visible thing without trusting the label on it.</p></article>
-        <article><span>02</span><strong>pattern</strong><p>Find what repeats across models, data, interfaces, language and behavior.</p></article>
-        <article><span>03</span><strong>fork</strong><p>Treat the default as editable. Change the rule and watch what breaks.</p></article>
-        <article><span>04</span><strong>evidence</strong><p>Make the thought runnable, visible, inspectable — otherwise it is just taste.</p></article>
+        <article><span>01</span><strong>observe</strong><p>Observe the system as it behaves, not as its label says it should.</p></article>
+        <article><span>02</span><strong>trace</strong><p>Trace the mechanism: representations, dependencies, incentives and constraints.</p></article>
+        <article><span>03</span><strong>intervene</strong><p>Change one assumption deliberately and measure what the intervention reveals.</p></article>
+        <article><span>04</span><strong>verify</strong><p>Produce evidence another person can inspect, challenge and reproduce.</p></article>
       </div>
     </section>
   </main>
@@ -318,36 +256,7 @@ default: suspicious
     </div>
   </dialog>
 
-  <dialog class="command-dialog" id="command-dialog" aria-label="scryx command palette">
-    <div class="cmd-modal">
-      <div class="cmd-top"><span>command palette</span><button type="button" id="cmd-close">esc</button></div>
-      <button data-jump="#brain-demo"><b>run brain demo</b><span>tiny cognitive loop, not biology cosplay</span></button>
-      <button data-jump="#artifacts"><b>open artifacts</b><span>jump to project grid</span></button>
-      <button data-jump="#map"><b>open logic</b><span>surface → pattern → fork → evidence</span></button>
-      <button data-jump="#interface"><b>return boot</b><span>back to surface entry</span></button>
-      <button data-easter="horse"><b>summon horse</b><span>absolutely unnecessary mammal protocol</span></button>
-      <button data-easter="inspect"><b>inspect surface</b><span>label the fake machine honestly</span></button>
-      <button data-secret-open><b>unlock hidden layer</b><span>only visible if you look too hard</span></button>
-    </div>
-  </dialog>
-
-  <div class="secret-vault" id="secret-vault" aria-hidden="true">
-    <div class="vault-noise" aria-hidden="true"></div>
-    <div class="vault-card">
-      <button class="vault-close" id="vault-close" type="button" aria-label="close hidden layer">×</button>
-      <p class="vault-kicker">hidden layer / because the brain likes recursion</p>
-      <h2>you found the unnecessary-but-correct layer.</h2>
-      <p class="vault-copy">The interface keeps a second map under the surface: tiny rules, proof crumbs, and the extra polish that makes a system feel alive instead of merely assembled.</p>
-      <div class="vault-grid" aria-label="hidden system facts">
-        <span><b>02</b><em>artifact nodes</em></span>
-        <span><b>12</b><em>real vertebrae</em></span>
-        <span><b>∞</b><em>default suspicion</em></span>
-      </div>
-      <code class="vault-code">scryx://brain/surface/pattern/artifact</code>
-    </div>
-  </div>
-
-  <footer class="site-footer"><div class="wrap footer-row"><small>© 2026 Domi</small><small>scryx</small><small class="mesh-credit">vertebra meshes: BodyParts3D © DBCLS, CC BY-SA 2.1</small></div></footer>
+    <footer class="site-footer"><div class="wrap footer-row"><small>© 2026 Domi</small><small>scryx</small><small class="mesh-credit">vertebra meshes: BodyParts3D © DBCLS, CC BY-SA 2.1</small></div></footer>
 
   <div class="cookie-consent" id="cookie-consent" role="dialog" aria-live="polite" aria-label="cookie notice" hidden>
     <p>this site can remember tiny interface choices locally. no tracking unless you say yes.</p>
@@ -504,26 +413,6 @@ default: suspicious
     closeBtn.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
-    const cmdDialog = document.getElementById('command-dialog');
-    const cmdTrigger = document.getElementById('cmd-trigger');
-    const cmdClose = document.getElementById('cmd-close');
-    const openCmd = () => cmdDialog?.showModal();
-    cmdTrigger?.addEventListener('click', openCmd);
-    cmdClose?.addEventListener('click', () => cmdDialog?.close());
-    window.addEventListener('keydown', e => {
-      if ((e.metaKey || e.ctrlKey) && e.key === '/') { e.preventDefault(); openCmd(); }
-      if (e.key === 'Escape' && cmdDialog?.open) cmdDialog.close();
-    });
-    cmdDialog?.addEventListener('click', e => { if (e.target === cmdDialog) cmdDialog.close(); });
-    cmdDialog?.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelector(btn.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      cmdDialog.close();
-    }));
-    cmdDialog?.querySelectorAll('[data-easter]').forEach(btn => btn.addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('scryx-easter', { detail: { mode: btn.dataset.easter } }));
-      cmdDialog.close();
-    }));
-
     const orb = document.getElementById('cursor-orb');
     window.addEventListener('pointermove', (e) => {
       document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
@@ -674,102 +563,6 @@ default: suspicious
     if (ambientFx) renderMatrix();
 
 
-    (function brainSimulationDemo(){
-      const canvas = document.getElementById('brain-sim-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const stage = canvas.closest('.brain-sim-stage');
-      const modeEl = document.getElementById('brain-mode');
-      const activeEl = document.getElementById('brain-active');
-      const flowEl = document.getElementById('brain-flow');
-      const layerNames = ['perception','memory','planning','feedback'];
-      const counts = [18, 24, 20, 14];
-      let nodes = [], links = [], pulses = [], tick = 0, pointer = { x:.5, y:.5, hot:0 }, mode = 'idle cortex';
-      function rebuild(){
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1 : 1.6);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-        const w = rect.width, h = rect.height;
-        nodes = []; links = [];
-        counts.forEach((count, li) => {
-          for (let i=0;i<count;i++) {
-            const band = (li + .55) / layerNames.length;
-            const x = w * (.16 + li*.22 + (Math.random()-.5)*.045);
-            const y = h * (.12 + (i+.5)/count*.76 + Math.sin(i*1.7+li)*.025);
-            nodes.push({ id:nodes.length, layer:li, x, y, baseX:x, baseY:y, charge:Math.random()*.25, bias:.45+Math.random()*.55 });
-          }
-        });
-        for (const a of nodes) for (const b of nodes) {
-          if (b.layer === a.layer + 1 && Math.random() < .28) links.push({ a:a.id, b:b.id, w:.25+Math.random()*.75, fire:0 });
-          if (b.layer === a.layer && b.id > a.id && Math.random() < .018) links.push({ a:a.id, b:b.id, w:.12+Math.random()*.28, fire:0 });
-        }
-      }
-      function pulse(kind='perception'){
-        const idx = Math.max(0, layerNames.indexOf(kind));
-        mode = kind === 'feedback' ? 'feedback rewiring' : `${kind} spike`;
-        nodes.filter(n => n.layer === idx || (kind === 'feedback' && n.layer > 1)).forEach((n,i) => { n.charge = Math.min(1.9, n.charge + .8 + (i%5)*.08); });
-        pulses.push({ layer:idx, t:0, kind });
-      }
-      stage?.addEventListener('pointermove', e => {
-        const r = canvas.getBoundingClientRect(); pointer = { x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height, hot:1 };
-        nodes.forEach(n => { const dx=n.x-e.clientX+r.left, dy=n.y-e.clientY+r.top, d=Math.hypot(dx,dy); if (d < 90) n.charge=Math.min(1.4,n.charge+(1-d/90)*.035); });
-      }, { passive:true });
-      stage?.addEventListener('click', () => pulse(layerNames[Math.floor(pointer.x*layerNames.length)] || 'perception'));
-      document.querySelectorAll('[data-brain-pulse]').forEach(btn => btn.addEventListener('click', () => pulse(btn.dataset.brainPulse)));
-      addEventListener('resize', rebuild); rebuild();
-      function draw(){
-        const w = canvas.clientWidth, h = canvas.clientHeight; tick += .016;
-        ctx.clearRect(0,0,w,h);
-        const grad = ctx.createRadialGradient(w*pointer.x,h*pointer.y,0,w*.5,h*.5,Math.max(w,h)*.72);
-        grad.addColorStop(0,'rgba(127,243,255,.10)'); grad.addColorStop(.38,'rgba(185,101,255,.065)'); grad.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
-        nodes.forEach(n => {
-          n.charge *= .965;
-          n.x += (n.baseX + Math.sin(tick*.8+n.id)*4 - n.x) * .04;
-          n.y += (n.baseY + Math.cos(tick*.7+n.id)*5 - n.y) * .04;
-        });
-        links.forEach(l => {
-          const a=nodes[l.a], b=nodes[l.b]; if (!a || !b) return;
-          const signal = Math.max(0, a.charge*l.w - .28);
-          if (signal > .05) { b.charge = Math.min(1.7, b.charge + signal*.035); l.fire = Math.min(1, l.fire + signal*.22); }
-          l.fire *= .88;
-          ctx.strokeStyle = `rgba(${l.fire>.25?'127,243,255':'216,199,255'},${.045 + l.fire*.42})`;
-          ctx.lineWidth = .5 + l.fire*1.7; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.bezierCurveTo((a.x+b.x)/2,a.y,(a.x+b.x)/2,b.y,b.x,b.y); ctx.stroke();
-        });
-        pulses = pulses.filter(p => (p.t += .018) < 1);
-        pulses.forEach(p => { ctx.strokeStyle = p.kind === 'feedback' ? 'rgba(255,255,255,.42)' : 'rgba(127,243,255,.34)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(w*(.16+p.layer*.22), h*.5, p.t*Math.max(w,h)*.32, 0, Math.PI*2); ctx.stroke(); });
-        let active = 0, flow = 0;
-        nodes.forEach(n => {
-          const c = Math.min(1, n.charge); if (c>.22) active++; flow += c;
-          ctx.beginPath(); ctx.fillStyle = `rgba(244,241,234,${.18+c*.72})`; ctx.arc(n.x,n.y,1.6+c*4.5,0,Math.PI*2); ctx.fill();
-          if (c>.65) { ctx.strokeStyle=`rgba(127,243,255,${(c-.55)*.7})`; ctx.lineWidth=1; ctx.stroke(); }
-        });
-        layerNames.forEach((name,i)=>{ ctx.fillStyle='rgba(244,241,234,.42)'; ctx.font='800 10px ui-monospace,monospace'; ctx.fillText(name.toUpperCase(), w*(.09+i*.22), 22); });
-        if (Math.random() < .018) pulse(layerNames[Math.floor(Math.random()*layerNames.length)]);
-        pointer.hot *= .94;
-        if (modeEl) modeEl.textContent = mode; if (activeEl) activeEl.textContent = String(active).padStart(3,'0'); if (flowEl) flowEl.textContent = (flow/nodes.length).toFixed(2);
-        if (!document.hidden && !reduceMotion) requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-    })();
-
-    const bootLog = document.getElementById('boot-log');
-    const bootOverlay = document.getElementById('boot-overlay');
-    const bootLines = ['$ ./scryx --surface public', 'loading artifacts ........ ok', 'audio disabled .......... ok', 'rules mounted as defaults', 'truth: refusing presets', 'interface unlocked'];
-    // Mobile should show the actual page immediately; the boot layer looked like the site was broken.
-    if (bootLog && bootOverlay && !sessionStorage.getItem('scryxBooted') && !isMobile && !reduceMotion) {
-      let idx = 0;
-      const tick = setInterval(() => {
-        bootLog.textContent += bootLines[idx++] + '\n';
-        if (idx >= bootLines.length) { clearInterval(tick); sessionStorage.setItem('scryxBooted','1'); setTimeout(()=>bootOverlay.classList.add('done'), 450); }
-      }, 120);
-    } else if (bootOverlay) {
-      bootOverlay.classList.add('done');
-      try { sessionStorage.setItem('scryxBooted','1'); } catch (e) {}
-    }
-
     if (fullFx && window.gsap && window.ScrollTrigger && !isMobile) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.defaults({ ease: 'none' });
@@ -783,81 +576,6 @@ default: suspicious
       });
     }
 
-
-    // hidden delight layer: logo taps, typed code, long-card hover, terminal whisper
-    (function hiddenLayer(){
-      const vault = document.getElementById('secret-vault');
-      const logo = document.querySelector('.brand-mark');
-      const terminal = document.getElementById('live-terminal');
-      const cards = [...document.querySelectorAll('.project-card[data-secret]')];
-      let logoTaps = 0, typed = '', whisperDone = false, horseArmed = false, inspectArmed = false;
-      const appendTerminal = html => terminal?.insertAdjacentHTML('beforeend', `\n\n${html}`);
-      const flash = (mode, label) => {
-        document.body.dataset.easter = mode;
-        const hud = document.getElementById('hud-state');
-        if (hud) hud.textContent = label;
-        clearTimeout(window.__scryxEasterTimer);
-        window.__scryxEasterTimer = setTimeout(() => { delete document.body.dataset.easter; updateScrollInterface(); }, mode === 'horse' ? 9000 : 6500);
-      };
-      function triggerHorse(source='manual'){
-        if (horseArmed) return; horseArmed = true; setTimeout(() => horseArmed = false, 2500);
-        flash('horse', 'horse:loose');
-        appendTerminal('<span class="dim">$</span> summon horse --no-reason\nprotocol: unauthorized mammal detected 🐴\nparticles: herding toward cursor\n<span class="dim">↳</span> source: '+source+' / absolutely not production-critical');
-        document.dispatchEvent(new CustomEvent('scryx-horse-protocol'));
-      }
-      function triggerInspect(source='manual'){
-        inspectArmed = !inspectArmed;
-        document.body.classList.toggle('inspect-surface', inspectArmed);
-        flash('inspect', inspectArmed ? 'surface:inspect' : 'signal:clean');
-        appendTerminal('<span class="dim">$</span> inspect surface --honest\nhero shell: fake terminal / real intent\nbrain: public metaphor, suspiciously clickable\nportfolio: refused\n<span class="dim">↳</span> source: '+source);
-      }
-      document.addEventListener('scryx-easter', e => {
-        if (e.detail?.mode === 'horse') triggerHorse('command palette');
-        if (e.detail?.mode === 'inspect') triggerInspect('command palette');
-      });
-      document.addEventListener('scryx-motion-summon', () => triggerHorse('cursor orbit'));
-      window.revealSecretVault = function revealSecretVault(){
-        if (!vault) return;
-        vault.classList.add('on');
-        vault.setAttribute('aria-hidden','false');
-        document.documentElement.classList.add('secret-unlocked');
-      };
-      function closeVault(){ vault?.classList.remove('on'); vault?.setAttribute('aria-hidden','true'); }
-      document.getElementById('vault-close')?.addEventListener('click', closeVault);
-      vault?.addEventListener('click', e => { if (e.target === vault) closeVault(); });
-      document.querySelector('[data-secret-open]')?.addEventListener('click', () => { document.getElementById('command-dialog')?.close(); revealSecretVault(); });
-      logo?.addEventListener('click', e => {
-        logoTaps = (logoTaps + 1) % 5;
-        logo.classList.toggle('armed', logoTaps > 0);
-        if (logoTaps === 4) { e.preventDefault(); revealSecretVault(); logoTaps = 0; }
-      });
-      addEventListener('keydown', e => {
-        typed = (typed + e.key.toLowerCase()).slice(-12);
-        if (typed.endsWith('scryx') || typed.endsWith('domi')) revealSecretVault();
-        if (typed.endsWith('horse') || typed.endsWith('summonhorse')) triggerHorse('typed code');
-        if (typed.endsWith('inspect')) triggerInspect('typed code');
-        if (e.key === 'Escape') closeVault();
-      });
-      cards.forEach(card => {
-        let timer;
-        const show = () => {
-          card.classList.add('secret-peek');
-          card.style.setProperty('--secret-text', JSON.stringify(card.dataset.secret || 'hidden detail unlocked'));
-        };
-        const arm = () => { timer = setTimeout(show, 650); };
-        const disarm = () => { clearTimeout(timer); card.classList.remove('secret-peek'); };
-        card.addEventListener('pointerenter', arm);
-        card.addEventListener('pointerleave', disarm);
-        card.addEventListener('touchstart', arm, { passive:true });
-        card.addEventListener('touchend', disarm);
-      });
-      terminal?.addEventListener('click', () => {
-        if (whisperDone) return; whisperDone = true;
-        terminal.insertAdjacentHTML('beforeend', '\n\n<span class="dim">$</span> reveal --quiet\nsecret layer: armed\nlogo taps: 4\ntyped key: scryx\n<span class="dim">↳</span> if you saw this, you looked properly.');
-      });
-      console.log('%cscryx hidden layer', 'color:#b98cff;font-weight:900;font-size:16px');
-      console.log('try: type "scryx", tap the logo 4x, or hover a project card too long.');
-    })();
 
     // Section entrance fade-up
     (function sectionFadeUp(){
@@ -992,9 +710,7 @@ default: suspicious
       window.scryxConsent = stored || 'unset';
     })();
   </script>
-  <script src="assets/premium-interaction.js?v=signal-lens-1" defer></script>
-  <script src="assets/signal-lens.js?v=signal-lens-2" defer></script>
-  <script src="assets/presence.js?v=presence-1"></script>
+  <script src="assets/premium-interaction.js?v=identity-statement-1" defer></script>
   <script src="assets/navigation.js?v=nav-maths-1"></script>
 </body>
 </html>
