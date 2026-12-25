@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png" />
-  <link rel="stylesheet" href="assets/style.css?v=surface-final-1" />
+  <link rel="stylesheet" href="assets/style.css?v=dialog-v2" />
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -165,9 +165,12 @@
         <p class="section-kicker" id="dialog-kicker"></p>
         <h2 id="dialog-title"></h2>
         <p class="dialog-simple" id="dialog-simple"></p>
-        <div class="tech-box"><span>technical read</span><p id="dialog-tech"></p></div>
-        <ul class="detail-list" id="dialog-points"></ul>
-        <a class="github-button" id="dialog-github" href="#" target="_blank" rel="noreferrer">open GitHub repo →</a>
+        <div class="pd-metrics" id="dialog-metrics"></div>
+        <div class="pd-block"><span>the question</span><p id="dialog-question"></p></div>
+        <div class="pd-block"><span>what I actually built</span><ul id="dialog-built"></ul></div>
+        <div class="pd-block pd-limits"><span>honest limits</span><p id="dialog-limits"></p></div>
+        <div class="pd-stack" id="dialog-stack"></div>
+        <div class="pd-links" id="dialog-links"></div>
       </div>
     </div>
   </dialog>
@@ -255,75 +258,92 @@
 
     const projects = {
       paper: {
-        kicker: 'research publication / Findings of EMNLP 2025', title: 'LLMs for Math Tutoring',
-        simple: 'A peer-reviewed study on prompt-moderated LLM support in tertiary mathematics learning.',
-        tech: 'A controlled learning study about how prompt moderation shapes LLM-based math tutoring. The result is public research, not a portfolio claim that disappears when clicked.',
-        points: ['Findings of EMNLP 2025', 'ACL Anthology publication', 'LLM tutoring', 'learning evaluation'],
-        link: 'https://aclanthology.org/2025.findings-emnlp.605/', linkLabel: 'open ACL Anthology →',
-        media: '<div class="paper-modal"><span>FINDINGS OF EMNLP</span><b>2025</b><p>prompt-moderated LLMs for mathematics learning at tertiary level</p></div><code class="media-caption">public research / DOI-indexed anthology record</code>'
+        kicker: 'peer-reviewed research · Findings of EMNLP 2025', title: 'LLMs for math tutoring',
+        simple: 'Do prompt-moderated LLM tutors actually help university students learn maths — or just make the exercises feel easier?',
+        metrics: [['N=49','students, 3-phase study'],['3','study groups compared'],['EMNLP','Findings 2025 · ACL']],
+        question: 'Universities increasingly deploy general LLMs behind a "tutor prompt" instead of specialised models. We tested whether that moderation helps or hurts — measured on an exam taken after the assistance is removed.',
+        built: ['Three-phase study design: topic review → exercises with different assistance types → unassisted exam', 'Comparison of a prompt-moderated LLM, an unmoderated LLM and a no-LLM control group', 'Analysis of performance, engagement with the LLM and students\u2019 conversation strategies', 'Released the annotated student–LLM conversations as a public dataset'],
+        findings: 'Prompt moderation had a negative effect compared to the unmoderated LLM. But once assistance was removed, both LLM groups beat the control group — evidence against the "shallow learning" worry.',
+        limits: 'One institution, one subject area, N=49. A strong first signal, not a universal law about LLMs in education.',
+        stack: ['study design','LLM prompting','conversation annotation','statistical evaluation'],
+        links: [['read the paper (ACL Anthology)','https://aclanthology.org/2025.findings-emnlp.605/'],['PDF','https://aclanthology.org/2025.findings-emnlp.605.pdf']],
+        media: '<img class="wide-shot paper-shot" src="assets/projects/paper/first-page.jpg" alt="First page of the EMNLP 2025 Findings paper"><code class="media-caption">first page · On the Effectiveness of Prompt-Moderated LLMs for Math Tutoring at the Tertiary Level</code>'
       },
       emnist: {
-        kicker: 'deep learning / computer vision', title: 'EMNIST deep learning showcase',
-        simple: 'Transfer learning and modular CNN experiments on the official EMNIST handwritten-character dataset.',
-        tech: 'A PyTorch-based vision project built around reproducible experiments, modular CNN variants and transfer-learning comparisons instead of a one-off accuracy screenshot.',
-        points: ['official EMNIST dataset', 'PyTorch experiments', 'CNN architecture', 'transfer learning'],
-        github: 'https://github.com/ScDomi/emnist-deep-learning-showcase',
-        media: '<div class="emnist-modal">E M N I S T</div><code class="media-caption">handwritten character recognition / experiment trace</code>'
+        kicker: 'deep learning · computer vision', title: 'EMNIST character recognition',
+        simple: 'Handwritten digits and letters, 4 CNN backbones, Optuna-tuned — and a modular classifier that first guesses "digit, upper or lower?" before the exact character.',
+        metrics: [['83.6%','best test accuracy (ResNet50)'],['4','backbones compared'],['50','Optuna trials per study']],
+        question: 'How far do ImageNet backbones transfer to tiny 28×28 grayscale characters — and does adding a coarse routing head (digit / upper / lower) help with the classic O-vs-0, l-vs-1 confusion?',
+        built: ['Balanced train/val/test splits from the official EMNIST Balanced data (torchvision)', 'Transfer learning with ResNet18, ResNet50, EfficientNet-B0 and ConvNeXt-Tiny adapted to 1-channel input', 'Modular classifier: character head + auxiliary superclass routing head', 'Optuna HPO over learning rate, batch size, dropout and LR decay; AdamW, label smoothing, early stopping, mixed precision', 'Turned the coursework notebook into a package with CLI, configs, smoke tests and CI'],
+        findings: 'ResNet50 83.6%, ResNet18 83.4%, modular ResNet18 82.9%, EfficientNet-B0 81.2%. The routing head did not beat the plain backbone; the confusion matrix shows the remaining errors cluster in look-alike pairs.',
+        limits: 'Results are from the original university run; bigger backbones barely move the needle, look-alike characters set the ceiling.',
+        stack: ['PyTorch','torchvision','Optuna','CLI + CI'],
+        links: [['source on GitHub','https://github.com/ScDomi/emnist-deep-learning-showcase']],
+        media: '<div class="modal-gallery"><img src="assets/projects/emnist/confusion_matrix_resnet18.png" alt="ResNet18 confusion matrix on EMNIST"><img src="assets/projects/emnist/hpo_trial_search.png" alt="Optuna hyperparameter search trials"></div><code class="media-caption">left: ResNet18 confusion matrix · right: Optuna trial search</code>'
       },
       renewables: {
-        kicker: 'data analytics / forecasting', title: 'renewable energy analytics',
-        simple: 'Germany\'s electricity generation, renewable growth and solar forecasting — examined as a data story, not a dashboard decoration.',
-        tech: 'A public analytics case study combining electricity-generation data, renewable trends and solar-forecasting work into a reproducible investigation.',
-        points: ['German energy data', 'time-series analysis', 'solar forecasting', 'reproducible notebook work'],
-        github: 'https://github.com/ScDomi/renewable-energy-analytics',
-        media: '<div class="energy-modal"><i></i><i></i><i></i><i></i><i></i></div><code class="media-caption">energy signal / trends → forecast</code>'
+        kicker: 'data analytics · energy', title: 'Germany\u2019s energy transition in data',
+        simple: 'Six years of German electricity data (2018–2023), 3.66 M registered solar installations and local weather — cleaned, joined and turned into a baseline solar forecast.',
+        metrics: [['2018–23','daily generation data'],['3.66 M','PV systems analysed'],['7-day','solar forecast']],
+        question: 'How did Germany\u2019s electricity mix shift between 2018 and 2023, and how much of solar output is explained by weather vs. installed capacity?',
+        built: ['Cleaned multi-year net-generation data; investigated NaN structure instead of dropping rows', 'Tracked the renewable share and the nuclear phase-out down to the last shutdown in April 2023', 'Joined historical weather (sunshine, shortwave radiation, daylight) and tested correlations with solar output', 'Analysed the Marktstammdatenregister: PV build-out per state, capacity distribution, subsidy-driven installation waves', 'Built a regression baseline and forecast a week of daily solar generation'],
+        findings: 'Renewables rose from roughly 40% to about 60% of net generation while total generation fell. Day-to-day solar output follows sunshine and radiation; installed capacity mainly lifts the seasonal ceiling year over year.',
+        limits: 'Coursework-scale model: a simple regression baseline, no probabilistic forecast, weather from a single station (Amberg).',
+        stack: ['pandas','scikit-learn','Plotly / Matplotlib','Folium / GeoJSON'],
+        links: [['notebook on GitHub','https://github.com/ScDomi/renewable-energy-analytics']],
+        media: '<div class="modal-gallery"><img src="assets/projects/energy/electricity-mix.png" alt="Renewable vs non-renewable electricity in Germany 2018-2023"><img src="assets/projects/energy/pv-installed.png" alt="Installed PV capacity per year since 2000"></div><code class="media-caption">left: renewable vs. fossil share per year · right: PV capacity installed per year since 2000</code>'
       },
       rl: {
-        kicker: 'reinforcement learning / control', title: 'DQN racing agent',
-        simple: 'The agent sees pixels from a racing game and learns which action is less stupid next.',
-        tech: 'Deep Q-learning for visual control: frame preprocessing, reward signal, exploration/exploitation and training curves. Not a chatbot thing — an agent thing.',
-        points: ['pixel-based state', 'discrete actions', 'reward-driven behavior', 'training/evaluation plots'],
-        github: 'https://github.com/ScDomi/rl-car-racing-dqn',
-        media: '<img class="wide-shot" src="assets/projects/rl/training-results.png"><code class="media-caption">reward curve as behavior trace</code>'
+        kicker: 'reinforcement learning · control', title: 'DQN racing agent',
+        simple: 'An agent that only sees raw pixels from a racing game and has to learn steering purely from reward — no labels, no rules.',
+        metrics: [['84×84','stacked grayscale frames'],['5','discrete actions'],['DDQN','target estimation']],
+        question: 'Can a compact value-based agent learn a usable driving policy in Gymnasium CarRacing-v3 from pixels alone, with a continuous control problem squeezed into five actions?',
+        built: ['Frame pipeline: RGB → grayscale → 84×84 → 4-frame stack so the network can perceive motion', 'Compact CNN Q-network with replay memory and Double-DQN-style target updates', 'Epsilon-greedy exploration schedule, checkpointing and a separate evaluation CLI', 'Refactored a Windows/Gym prototype into a clean, installable Gymnasium project'],
+        findings: 'The training loop learns and checkpoints reliably; the reward curve shows the agent moving from random flailing towards staying on track.',
+        limits: 'Short training runs, not a solved benchmark. Next step: longer training plus a trained-vs-random GIF comparison.',
+        stack: ['PyTorch','Gymnasium','Box2D','DQN'],
+        links: [['source on GitHub','https://github.com/ScDomi/rl-car-racing-dqn']],
+        media: '<img class="wide-shot" src="assets/projects/rl/training-results.png" alt="DQN training reward curve"><code class="media-caption">training reward over episodes</code>'
       },
       foundations: {
-        kicker: 'math / cs / simulations', title: 'foundations',
-        simple: 'Tiny rules create strange systems. That is basically half of computer science being honest.',
-        tech: 'A foundations collection around algorithms, logic, simulations and constraint systems — the low-level thinking behind the flashier ML work.',
-        points: ['turmites / cellular behavior', 'search + constraints', 'algorithmic thinking', 'visual rule systems'],
-        github: 'https://github.com/ScDomi/math-cs-foundations',
-        media: '<img class="wide-shot" src="assets/projects/foundations/turmites.png"><code class="media-caption">simple rules, visible complexity</code>'
+        kicker: 'algorithms · logic · simulation', title: 'CS foundations, 4 languages',
+        simple: 'The unglamorous layer under the ML work: prime sieves, game AI, constraint solving and cellular automata — each in the language that fits the problem.',
+        metrics: [['4','languages: Java · Prolog · C++ · Python'],['7','self-contained projects'],['CLP(FD)','Sudoku 4×4 → 9×9']],
+        question: 'Can I solve the same class of problems in very different paradigms — imperative, object-oriented, logic programming — instead of reaching for Python every time?',
+        built: ['Java: Sieve of Eratosthenes & Atkin plus a concurrent prime checker; Tic-Tac-Toe with a smarter computer player', 'Prolog: Sudoku as pure constraint logic (CLP(FD)) for 4×4, 6×6 and 9×9 grids', 'C++: warehouse/inventory domain model with class hierarchies and file I/O', 'Python: classic search algorithms, Connect-Four experiments and multi-colour Turmites (Langton\u2019s ant generalised)'],
+        findings: 'Turmites are the fun part: a 2-line rule per ant produces highways, spirals and chaos — the pictures on the left are all generated from that.',
+        limits: 'Older study projects, kept close to the original. A foundations snapshot, not a library.',
+        stack: ['Java','Prolog','C++','Python'],
+        links: [['source on GitHub','https://github.com/ScDomi/math-cs-foundations']],
+        media: '<img class="wide-shot" src="assets/projects/foundations/turmites-20-ants.jpg" alt="Turmites simulation with 20 ants"><div class="modal-gallery"><img src="assets/projects/foundations/turmites-4-colors.jpg" alt="Turmites with 4 colours"><img src="assets/projects/foundations/turmites-8-colors.jpg" alt="Turmites with 8 colours"></div><code class="media-caption">Turmites: 20 ants · 4-colour rule · 8-colour rule</code>'
       }
     };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     document.querySelectorAll('.project-card[data-project]').forEach(card => {
       const p = projects[card.dataset.project];
       if (!p) return;
-      const target = p.link || p.github;
+      const target = p.links?.[0]?.[1];
       card.classList.toggle('has-github', Boolean(target));
       card.classList.toggle('repo-pending', !target);
-      card.setAttribute('aria-label', target ? `${p.title} — open public source` : `${p.title} — source coming soon`);
+      card.setAttribute('aria-label', `${p.title} — open project details`);
     });
     const dialog = document.getElementById('project-dialog');
     const closeBtn = dialog.querySelector('.dialog-close');
     window.openProject = function openProject(key) {
       const p = projects[key];
       if (!p) return;
-      const mobileTap = window.innerWidth <= 760 || window.matchMedia('(pointer: coarse)').matches;
-      const target = p.link || p.github;
-      if (mobileTap) {
-        if (target) window.location.href = target;
-        return;
-      }
-      document.getElementById('dialog-kicker').textContent = p.kicker;
-      document.getElementById('dialog-title').textContent = p.title;
-      document.getElementById('dialog-simple').textContent = p.simple;
-      document.getElementById('dialog-tech').textContent = p.tech;
-      document.getElementById('dialog-media').innerHTML = p.media;
-      const gh = document.getElementById('dialog-github');
-      gh.href = target || '#';
-      gh.textContent = p.linkLabel || 'open GitHub repo →';
-      gh.style.display = target ? 'inline-flex' : 'none';
-      document.getElementById('dialog-points').innerHTML = p.points.map(x => `<li>${x}</li>`).join('');
+      const $ = id => document.getElementById(id);
+      $('dialog-kicker').textContent = p.kicker;
+      $('dialog-title').textContent = p.title;
+      $('dialog-simple').textContent = p.simple;
+      $('dialog-metrics').innerHTML = p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('');
+      $('dialog-question').textContent = p.question;
+      $('dialog-built').innerHTML = p.built.map(x => `<li>${esc(x)}</li>`).join('') + (p.findings ? `<li class="pd-finding"><strong>result:</strong> ${esc(p.findings)}</li>` : '');
+      $('dialog-limits').textContent = p.limits;
+      $('dialog-stack').innerHTML = p.stack.map(x => `<span>${esc(x)}</span>`).join('');
+      $('dialog-links').innerHTML = p.links.map(([l, u], i) => `<a class="${i ? 'pd-link-ghost' : 'pd-link'}" href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} →</a>`).join('');
+      $('dialog-media').innerHTML = p.media;
+      dialog.scrollTop = 0;
       dialog.showModal();
     };
     closeBtn.addEventListener('click', () => dialog.close());
