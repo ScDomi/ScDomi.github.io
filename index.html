@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>scryx / ScDomi</title>
-  <meta name="description" content="scryx — surface of the machine. Systems observed closely enough for their hidden settings to appear." />
-  <meta property="og:title" content="scryx / surface of the machine" />
-  <meta property="og:description" content="Rules are defaults, not truth. Five artifacts from the work beneath the surface." />
+  <meta name="description" content="scryx — surface of the machine. Dominik Schwägerl: live math & ML labs, peer-reviewed LLM-in-education research, and the systems behind them." />
+  <meta property="og:title" content="scryx / inside, made visible" />
+  <meta property="og:description" content="Live labs, an EMNLP 2025 paper, and honest project write-ups." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://scdomi.github.io/" />
   <meta property="og:image" content="https://scdomi.github.io/assets/brand/scryx-lockup.jpg" />
@@ -16,22 +16,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png" />
   <link rel="stylesheet" href="assets/style.css?v=dialog-v2" />
-  <script type="importmap">
-    { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    } }
-  </script>
+  <link rel="stylesheet" href="assets/home-v3.css?v=2" />
 </head>
-<body class="home-scryx brain-interface active-lite">
-  <canvas class="field-canvas" id="field-canvas" aria-hidden="true"></canvas>
-  <canvas class="spark-canvas" id="spark-canvas" aria-hidden="true"></canvas>
-  <canvas class="matrix-canvas" id="matrix-canvas" aria-hidden="true"></canvas>
-  <canvas class="webgl-core-canvas" id="webgl-core-canvas" aria-hidden="true"></canvas>
-  <canvas class="spine-canvas" id="spine-canvas" aria-hidden="true"></canvas>
-  <canvas class="mycelium-canvas" id="mycelium-canvas" aria-hidden="true"></canvas>
-  <div class="spine-panels" id="spine-panels" aria-hidden="true"></div>
-  <div class="shader-depth-readout" aria-hidden="true"><span>scryx field</span><b id="shader-depth">00.000</b></div>
+<body class="home-scryx home-v3">
   <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
   <div class="cursor-system" id="cursor-system" aria-hidden="true">
     <div class="cursor-ring" id="cursor-ring"></div>
@@ -40,9 +27,6 @@
       <div class="cursor-meta"><span id="cursor-label"></span><b id="cursor-coords">0000/0000</b></div>
     </div>
   </div>
-  <div class="scanline-layer" aria-hidden="true"></div>
-  <div class="detail-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="scroll-system" aria-hidden="true"><span></span><b id="scroll-percent">00</b></div>
   <header class="site-header glass-header scryx-nav-shell">
     <div class="wrap nav-row">
       <a class="brand brand-mark" href="/"><img src="assets/brand/scryx-sigil-wordmark.jpg" alt="scryx sigil"><span>scryx</span></a>
@@ -56,126 +40,207 @@
         <a href="/about/" data-nav="about">About</a>
       </nav>
       <div class="scryx-nav-aux">
-        <span class="nav-status"><i></i> surface / open</span>
+        <a class="nav-status" href="#contact"><i></i> open to work</a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav-menu" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section id="interface" class="wrap brain-hero surface-hero">
-      <div class="brain-copy">
-        <p class="eyebrow">scryx / rules are defaults</p>
-        <h1>surface of<br>the machine.</h1>
-        <p class="lead">I don’t worship defaults. I look at systems until the hidden setting shows — then I build the evidence.</p>
-        <a class="surface-entry" href="#artifacts"><span>follow the trace</span><i aria-hidden="true">↓</i></a>
+  <main class="v3">
+    <!-- 00 / hero -->
+    <section class="v3-hero wrap" id="top">
+      <p class="v3-kicker"><i></i> Dominik Schwägerl · AI M.Sc. · Bavaria</p>
+      <h1>inside,<br><em>made visible.</em></h1>
+      <p class="v3-lead">I build things you can poke at: live math labs, neural nets that train in your browser, and research about how people actually learn with LLMs. If a model can't be inspected, I don't trust it yet.</p>
+      <div class="v3-cta">
+        <a class="v3-btn" href="#labs">try the labs</a>
+        <a class="v3-btn ghost" href="#research">read the paper</a>
       </div>
-      <div class="surface-mark" aria-hidden="true">
-        <span>01</span><b></b><em>an opening,<br>not an answer</em>
-      </div>
+      <dl class="v3-proof">
+        <div><dt>EMNLP 2025</dt><dd>peer-reviewed paper · Findings</dd></div>
+        <div><dt id="lc-total">645</dt><dd>LeetCode solved · <span id="lc-hard">235</span> hard</dd></div>
+        <div><dt>20+</dt><dd>live experiments on this site</dd></div>
+        <div><dt>0</dt><dd>trackers. everything runs locally</dd></div>
+      </dl>
+      <span hidden id="lc-easy">68</span><span hidden id="lc-medium">342</span><span hidden id="lc-rank"></span><span hidden id="lc-top-pct"></span>
     </section>
 
-    <section id="position" class="wrap section position-section compact-position surface-doctrine" data-signal-reveal>
-      <p class="section-kicker">operating doctrine</p>
-      <blockquote class="identity-doctrine">rules are defaults,<br>not truth.</blockquote>
-      <p class="position-lead">The interesting part begins where an interface stops explaining itself: in the assumption, the boundary, the small decision that changes everything downstream.</p>
-    </section>
-
-    <section id="artifacts" class="wrap section showcase-section" data-signal-reveal>
-      <div class="section-heading-row quiet-heading">
+    <!-- 01 / labs -->
+    <section class="v3-section wrap" id="labs">
+      <header class="v3-head">
+        <span class="v3-idx">01</span>
         <div>
-          <p class="section-kicker">traces / 01—05</p>
-          <h2>what remained.</h2>
+          <h2>Labs you can touch.</h2>
+          <p>Not screenshots. Every preview below runs the real math right now, in your browser. Each one opens a full lab with controls.</p>
         </div>
-        <p class="section-note">Five things that survived contact with data, constraints, or other people.</p>
-      </div>
-
-      <div class="artifact-field-shell">
-        <div class="artifact-rail-meta" aria-label="Project gallery contains five featured artifacts">
-          <span><b>05</b> artifacts</span>
-          <span>swipe to explore <i aria-hidden="true">→</i></span>
-        </div>
-        <svg class="artifact-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M12 24 C30 12 42 18 50 30 S74 43 88 22" />
-          <path d="M18 72 C36 54 50 82 68 58 S80 46 92 68" />
-          <path d="M28 18 C24 42 40 50 52 56 S70 68 74 88" />
-        </svg>
-        <div class="work-grid brain-grid project-grid artifact-field">
-          <button class="work-card project-card publication" data-project="paper" onclick="openProject('paper')" data-secret="paper trail: a real result survives contact with reviewers, not just a nice notebook.">
-            <div class="pub-visual card-bg-img"><img src="assets/projects/llm-math-tutoring.png" alt="LLM math tutoring visualization"></div>
-            <span class="work-tag">Research / Publication</span>
-            <h3>LLMs for Math Tutoring</h3>
-            <p>A peer-reviewed study on prompt-moderated LLM support in tertiary mathematics learning.</p>
-            <div class="card-spec"><span>EMNLP 2025</span><span>ACL</span><span>learning</span></div>
-            <div class="paper-visual" aria-hidden="true"><b>FINDINGS</b><i>2025</i><span>prompt / learner / evidence</span></div>
-          </button>
-
-          <button class="work-card project-card bright" data-project="emnist" onclick="openProject('emnist')" data-secret="vision trace: the clean model story starts where the digits stop looking clean.">
-            <div class="emnist-visual card-bg-img"><img src="assets/projects/emnist-dl.png" alt="EMNIST deep learning visualization"></div>
-            <span class="work-tag">Deep Learning / Vision</span>
-            <h3>EMNIST DL Showcase</h3>
-            <p>Transfer learning and modular CNN experiments on handwritten characters, made inspectable instead of magical.</p>
-            <div class="card-spec"><span>PyTorch</span><span>CNN</span><span>transfer</span></div>
-            <div class="emnist-visual" aria-hidden="true"><span>E</span><span>M</span><span>N</span><span>I</span><span>S</span><span>T</span></div>
-          </button>
-
-          <button class="work-card project-card energy" data-project="renewables" onclick="openProject('renewables')" data-secret="forecast trace: sunlight becomes a curve, then a claim, then a decision.">
-            <div class="renew-visual card-bg-img"><img src="assets/projects/renewables-forecast.png" alt="Renewable energy forecasting visualization"></div>
-            <span class="work-tag">Data / Forecasting</span>
-            <h3>Renewable Energy Analytics</h3>
-            <p>Germany's electricity mix, renewable growth and solar forecasting — evidence before vibes.</p>
-            <div class="card-spec"><span>time series</span><span>energy</span><span>forecasting</span></div>
-            <div class="energy-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
-          </button>
-
-          <button class="work-card project-card dark" data-project="rl" onclick="openProject('rl')" data-secret="reward trace: steering is just a policy learning where not to die.">
-            <span class="work-tag">RL / Vision</span>
-            <h3>DQN Racing Agent</h3>
-            <p>Pixels in, steering out — behavior learned through reward instead of instructions.</p>
-            <div class="card-spec"><span>DQN</span><span>control</span><span>reward trace</span></div>
-            <div class="track-visual card-bg-img"><img src="assets/projects/DQN-Car.png" alt="DQN racing agent"></div>
-          </button>
-
-          <button class="work-card project-card signal" data-project="foundations" onclick="openProject('foundations')" data-secret="tiny-rule engine: small automata, suspiciously big behavior.">
-            <span class="work-tag">Foundations</span>
-            <h3>Math & CS Foundations</h3>
-            <p>Small rules making weird worlds — the non-flashy layer that explains the flashy one.</p>
-            <div class="card-spec"><span>logic</span><span>search</span><span>simulations</span></div>
-            <div class="rule-visual card-bg-img"><img src="assets/projects/basics.png" alt="Math and computer science foundations visual"></div>
-          </button>
-        </div>
+      </header>
+      <div class="v3-labs">
+        <a class="v3-lab" href="/maths/">
+          <canvas data-lab="lorenz" aria-label="Live Lorenz attractor"></canvas>
+          <div class="v3-lab-copy">
+            <span>Maths · chaos</span>
+            <h3>Chaos, with receipts.</h3>
+            <p>GPU Mandelbrot/Julia, the Lorenz attractor, a double pendulum and gradient descent on real surfaces, all with sliders.</p>
+            <b>open lab →</b>
+          </div>
+        </a>
+        <a class="v3-lab" href="/ml/">
+          <canvas data-lab="logreg" aria-label="Live logistic regression training"></canvas>
+          <div class="v3-lab-copy">
+            <span>Machine learning</span>
+            <h3>Same data, different rules.</h3>
+            <p>Four models train live on the same points so you can watch where each one's assumptions break.</p>
+            <b>open lab →</b>
+          </div>
+        </a>
+        <a class="v3-lab" href="/dl/">
+          <canvas data-lab="xor" aria-label="Live neural network solving XOR"></canvas>
+          <div class="v3-lab-copy">
+            <span>Deep learning</span>
+            <h3>Fold space until it works.</h3>
+            <p>XOR solved by real backprop, a digit classifier you draw on, attention as lookup, and a 3D fly-brain connectome.</p>
+            <b>open lab →</b>
+          </div>
+        </a>
+        <a class="v3-lab" href="/systems/">
+          <canvas data-lab="grayscott" aria-label="Live Gray-Scott reaction-diffusion"></canvas>
+          <div class="v3-lab-copy">
+            <span>Complex systems</span>
+            <h3>Simple rules, strange worlds.</h3>
+            <p>Reaction-diffusion PDEs, agent civilizations, and SHA-256 avalanche computed with your browser's own crypto.</p>
+            <b>open lab →</b>
+          </div>
+        </a>
       </div>
     </section>
 
-    <section id="competitive" class="wrap section competitive-section proof-band quiet-proof" data-signal-reveal>
-      <a class="proof-line" href="https://leetcode.com/u/ScDomi/" target="_blank" rel="noreferrer">
-        <span>algorithmic practice</span><strong><b id="lc-total">645</b> solved</strong><em id="lc-rank">live rank</em><i aria-hidden="true">↗</i>
-      </a>
-      <span hidden id="lc-easy">68</span><span hidden id="lc-medium">342</span><span hidden id="lc-hard">235</span><span hidden id="lc-top-pct">verified</span>
+    <!-- 02 / research -->
+    <section class="v3-section wrap" id="research">
+      <header class="v3-head">
+        <span class="v3-idx">02</span>
+        <div>
+          <h2>Research.</h2>
+          <p>Peer-reviewed and public, with the dataset released.</p>
+        </div>
+      </header>
+      <article class="v3-paper">
+        <a class="v3-paper-img" href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer"><img src="assets/projects/paper/first-page.jpg" alt="First page of the paper" loading="lazy"></a>
+        <div>
+          <p class="v3-meta">Findings of EMNLP 2025 · ACL Anthology · co-author</p>
+          <h3>Do LLM tutors help students learn maths, or just feel helpful?</h3>
+          <p>We ran a three-phase study with 49 university students: topic review, exercises with different kinds of help, then an exam with <em>no</em> help. We compared a prompt-moderated "tutor" LLM, a plain LLM and a control group with no LLM.</p>
+          <ul class="v3-findings">
+            <li><b>−</b><span>The tutor-style prompt moderation actually <strong>hurt</strong> compared to the plain LLM.</span></li>
+            <li><b>+</b><span>Once help was removed, <strong>both LLM groups beat the control group</strong>, which cuts against the "shallow learning" fear.</span></li>
+            <li><b>↗</b><span>The annotated student–LLM conversations are public as a dataset.</span></li>
+          </ul>
+          <div class="v3-cta">
+            <a class="v3-btn" href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer">ACL Anthology</a>
+            <a class="v3-btn ghost" href="https://aclanthology.org/2025.findings-emnlp.605.pdf" target="_blank" rel="noreferrer">PDF</a>
+          </div>
+        </div>
+      </article>
     </section>
 
+    <!-- 03 / now -->
+    <section class="v3-section wrap" id="now">
+      <header class="v3-head">
+        <span class="v3-idx">03</span>
+        <div>
+          <h2>Building now.</h2>
+          <p>Long-running, private for now. These are the projects I actually think about in the shower.</p>
+        </div>
+      </header>
+      <div class="v3-now">
+        <article>
+          <span class="v3-tag">research · cognition</span>
+          <h3>PSYCHE</h3>
+          <p>A falsification-first test bed for persistent artificial cognition: memory, unresolved pressure, and state that carries over between sessions. Hypotheses get pre-registered before any experiment runs, and failed ones stay in the log.</p>
+          <p class="v3-fine">Functional models are not claims of subjective experience.</p>
+        </article>
+        <article>
+          <span class="v3-tag">simulation · TypeScript</span>
+          <h3>Deep Time</h3>
+          <p>A procedural evolution simulator where tiny interventions reshape a million years of history. It's deterministic and seeded, so every branch of history can be replayed and compared.</p>
+        </article>
+        <article>
+          <span class="v3-tag">agents · infrastructure</span>
+          <h3>Personal agent stack</h3>
+          <p>A self-hosted multi-agent system with model routing, long-term memory, voice and a GPU compute node. It runs my day, and this site is partly built through it.</p>
+        </article>
+      </div>
+    </section>
 
+    <!-- 04 / work -->
+    <section class="v3-section wrap" id="work">
+      <header class="v3-head">
+        <span class="v3-idx">04</span>
+        <div>
+          <h2>Shipped work.</h2>
+          <p>Public repos, with the honest numbers and limits included.</p>
+        </div>
+      </header>
+      <div class="v3-work">
+        <details>
+          <summary><span class="v3-w-title">EMNIST character recognition</span><span class="v3-w-num">83.6% <small>test acc</small></span><span class="v3-w-stack">PyTorch · Optuna</span></summary>
+          <div class="v3-w-body">
+            <img src="assets/projects/emnist/confusion_matrix_resnet18.png" alt="ResNet18 confusion matrix" loading="lazy">
+            <div>
+              <p>Four ImageNet backbones (ResNet18/50, EfficientNet-B0, ConvNeXt-Tiny) adapted to 28×28 grayscale characters, plus a modular head that first routes each input to digit, upper or lower case. Optuna HPO with 50 trials, AdamW, label smoothing and mixed precision, packaged with a CLI, configs and CI.</p>
+              <p class="v3-fine">Result: ResNet50 83.6%, and the routing head didn't beat the plain backbone. The confusion matrix shows why: look-alike pairs (O/0, l/1) set the ceiling, not model size.</p>
+              <a href="https://github.com/ScDomi/emnist-deep-learning-showcase" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="v3-w-title">Germany's energy transition in data</span><span class="v3-w-num">3.66 M <small>PV systems</small></span><span class="v3-w-stack">pandas · sklearn</span></summary>
+          <div class="v3-w-body">
+            <img src="assets/projects/energy/electricity-mix.png" alt="Renewable vs fossil electricity share" loading="lazy">
+            <div>
+              <p>Electricity generation from 2018–2023, the full Marktstammdatenregister of solar installations, and local weather, cleaned, joined and turned into a 7-day solar forecast baseline. It also traces the nuclear phase-out down to the last shutdown in April 2023.</p>
+              <p class="v3-fine">Renewables went from about 40% to about 60% of net generation. Day-to-day solar output follows the weather; installed capacity only raises the ceiling.</p>
+              <a href="https://github.com/ScDomi/renewable-energy-analytics" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="v3-w-title">DQN racing agent</span><span class="v3-w-num">pixels <small>→ steering</small></span><span class="v3-w-stack">PyTorch · Gymnasium</span></summary>
+          <div class="v3-w-body">
+            <img src="assets/projects/rl/training-results.png" alt="DQN training reward curve" loading="lazy">
+            <div>
+              <p>CarRacing-v3 learned only from reward: grayscale 84×84 frames stacked four deep, a compact CNN Q-network, replay memory and Double-DQN targets, with checkpointing and an eval CLI.</p>
+              <p class="v3-fine">Short training runs, so this isn't a solved benchmark.</p>
+              <a href="https://github.com/ScDomi/rl-car-racing-dqn" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="v3-w-title">CS foundations in 4 languages</span><span class="v3-w-num">7 <small>projects</small></span><span class="v3-w-stack">Java · Prolog · C++ · Python</span></summary>
+          <div class="v3-w-body">
+            <img src="assets/projects/foundations/turmites-20-ants.jpg" alt="Turmites simulation" loading="lazy">
+            <div>
+              <p>Prime sieves (Eratosthenes, Atkin, concurrent), a Tic-Tac-Toe AI, Sudoku as pure constraint logic in Prolog CLP(FD), a C++ warehouse model, and multi-colour Turmites, where a two-line rule per ant builds highways and chaos.</p>
+              <a href="https://github.com/ScDomi/math-cs-foundations" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 05 / contact -->
+    <section class="v3-section wrap v3-end" id="contact">
+      <p class="v3-doctrine">rules are defaults,<br>not truth.</p>
+      <div class="v3-links">
+        <a href="https://github.com/ScDomi" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://leetcode.com/u/ScDomi/" target="_blank" rel="noreferrer">LeetCode ↗</a>
+        <a href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer">Paper ↗</a>
+        <a href="/about/">the inside →</a>
+      </div>
+    </section>
   </main>
 
-  <dialog class="project-dialog" id="project-dialog">
-    <button class="dialog-close" aria-label="close">×</button>
-    <div class="dialog-grid">
-      <div class="dialog-media" id="dialog-media"></div>
-      <div class="dialog-copy">
-        <p class="section-kicker" id="dialog-kicker"></p>
-        <h2 id="dialog-title"></h2>
-        <p class="dialog-simple" id="dialog-simple"></p>
-        <div class="pd-metrics" id="dialog-metrics"></div>
-        <div class="pd-block"><span>the question</span><p id="dialog-question"></p></div>
-        <div class="pd-block"><span>what I actually built</span><ul id="dialog-built"></ul></div>
-        <div class="pd-block pd-limits"><span>honest limits</span><p id="dialog-limits"></p></div>
-        <div class="pd-stack" id="dialog-stack"></div>
-        <div class="pd-links" id="dialog-links"></div>
-      </div>
-    </div>
-  </dialog>
 
-    <footer class="site-footer"><div class="wrap footer-row"><small>© 2026 Domi</small><small>scryx</small><small class="mesh-credit">vertebra meshes: BodyParts3D © DBCLS, CC BY-SA 2.1</small></div></footer>
+  <footer class="site-footer"><div class="wrap footer-row"><small>© 2026 Domi</small><small>scryx</small><small>no trackers · built by hand</small></div></footer>
 
   <div class="cookie-consent" id="cookie-consent" role="dialog" aria-live="polite" aria-label="cookie notice" hidden>
     <p>this site can remember tiny interface choices locally. no tracking unless you say yes.</p>
@@ -185,170 +250,11 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script type="module" src="assets/spine-scene.js?v=mobile-smooth-1"></script>
-  <script src="assets/mycelium-swarm.js?v=visual-balance-1" defer></script>
+  <script src="assets/home-v3.js?v=3" defer></script>
   <script>
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.matchMedia('(max-width: 760px)').matches;
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-    // Touch has no meaningful pointer position; remove desktop cursor layers rather than leaving a dead reticle/orb on-screen.
-    if (isMobile || coarsePointer) document.querySelectorAll('#cursor-orb, #cursor-system').forEach(node => node.remove());
-    const fxParam = new URLSearchParams(location.search).get('fx');
-    const fullFx = fxParam === 'full';
-    const fxOff = fxParam === 'off';
-    const lowPower = reduceMotion || navigator.hardwareConcurrency <= 4 || isMobile;
-    const ambientFx = !fxOff && !lowPower;
-    document.documentElement.classList.toggle('low-power', lowPower);
-    document.documentElement.classList.toggle('ambient-fx', ambientFx);
-    document.documentElement.classList.toggle('full-fx', fullFx);
-    if (fullFx && window.Lenis && !reduceMotion && !isMobile && navigator.hardwareConcurrency >= 6) {
-      const lenis = new Lenis({ duration: .92, smoothWheel: true, wheelMultiplier: .9, touchMultiplier: .9, lerp: .12 });
-      function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
-      lenis.on('scroll', () => { window.ScrollTrigger?.update(); updateScrollInterface(); });
-    }
-
-    function mountIntegratedWebGL(){
-      const canvas = document.getElementById('webgl-core-canvas');
-      if (!canvas || reduceMotion) return;
-      const gl = canvas.getContext('webgl', { antialias: false, alpha: true, powerPreference: 'low-power' });
-      if (!gl) return;
-      const vert = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-      const frag = `precision mediump float;uniform vec2 r;uniform float t;uniform float s;
-        mat2 rot(float a){float c=cos(a),x=sin(a);return mat2(c,-x,x,c);} 
-        void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);uv*=rot(s*2.8+t*.04);float a=atan(uv.y,uv.x);float d=length(uv);
-          float ring=smoothstep(.42,.39,abs(d-.42-.08*sin(a*4.+t*.7+s*5.)));
-          float x=1.-smoothstep(.025,.085,abs(abs(uv.x)-abs(uv.y)));
-          float grid=(step(.985,sin((uv.x+s)*42.))*step(.985,sin((uv.y-s)*42.)))*.35;
-          vec3 violet=vec3(.56,.20,1.); vec3 silver=vec3(.78,.72,.90); vec3 graphite=vec3(.035,.032,.05);
-          vec3 col=mix(graphite,mix(violet,silver,sin(a*3.+t+s*8.)*.5+.5),.86);
-          float alpha=(ring*.18+x*.105+grid*.42)*(1.-smoothstep(.32,1.18,d));
-          gl_FragColor=vec4(col,alpha);}`;
-      function shader(type, src){ const sh=gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; }
-      const prg = gl.createProgram(); gl.attachShader(prg, shader(gl.VERTEX_SHADER, vert)); gl.attachShader(prg, shader(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(prg); gl.useProgram(prg);
-      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prg,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-      const rr=gl.getUniformLocation(prg,'r'), tt=gl.getUniformLocation(prg,'t'), ss=gl.getUniformLocation(prg,'s');
-      let scroll=0; const onScroll=()=>{ const max=document.documentElement.scrollHeight-innerHeight; scroll=max>0?scrollY/max:0; }; addEventListener('scroll',onScroll,{passive:true}); onScroll();
-      function resize(){ const dpr=Math.min(devicePixelRatio||1, lowPower ? 1 : 1.4); canvas.width=innerWidth*dpr; canvas.height=innerHeight*dpr; gl.viewport(0,0,canvas.width,canvas.height); }
-      addEventListener('resize', resize); resize();
-      const sigil = document.getElementById('flying-sigil');
-      const depth = document.getElementById('shader-depth');
-      function draw(now){
-        const time = now*.001;
-        if (sigil) {
-          const x = Math.sin(scroll * Math.PI * 2.2 + time*.22) * 30;
-          const y = Math.cos(scroll * Math.PI * 1.65 + time*.18) * 18;
-          const scale = .62 + scroll * .42;
-          const rx = 58 + Math.sin(time*.4 + scroll*5) * 18;
-          const ry = Math.sin(scroll * Math.PI * 2) * 34;
-          const rz = scroll * 520 + time * 12;
-          sigil.style.transform = `translate3d(calc(-50% + ${x}vw), calc(-50% + ${y}vh), 0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`;
-          sigil.style.opacity = String(Math.max(.18, .58 - scroll*.18));
-        }
-        if (depth) depth.textContent = scroll.toFixed(3);
-        gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(rr, canvas.width, canvas.height); gl.uniform1f(tt, time); gl.uniform1f(ss, scroll); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-    }
-    if (ambientFx) mountIntegratedWebGL();
-
-    const projects = {
-      paper: {
-        kicker: 'peer-reviewed research · Findings of EMNLP 2025', title: 'LLMs for math tutoring',
-        simple: 'Do prompt-moderated LLM tutors actually help university students learn maths — or just make the exercises feel easier?',
-        metrics: [['N=49','students, 3-phase study'],['3','study groups compared'],['EMNLP','Findings 2025 · ACL']],
-        question: 'Universities increasingly deploy general LLMs behind a "tutor prompt" instead of specialised models. We tested whether that moderation helps or hurts — measured on an exam taken after the assistance is removed.',
-        built: ['Three-phase study design: topic review → exercises with different assistance types → unassisted exam', 'Comparison of a prompt-moderated LLM, an unmoderated LLM and a no-LLM control group', 'Analysis of performance, engagement with the LLM and students\u2019 conversation strategies', 'Released the annotated student–LLM conversations as a public dataset'],
-        findings: 'Prompt moderation had a negative effect compared to the unmoderated LLM. But once assistance was removed, both LLM groups beat the control group — evidence against the "shallow learning" worry.',
-        limits: 'One institution, one subject area, N=49. A strong first signal, not a universal law about LLMs in education.',
-        stack: ['study design','LLM prompting','conversation annotation','statistical evaluation'],
-        links: [['read the paper (ACL Anthology)','https://aclanthology.org/2025.findings-emnlp.605/'],['PDF','https://aclanthology.org/2025.findings-emnlp.605.pdf']],
-        media: '<img class="wide-shot paper-shot" src="assets/projects/paper/first-page.jpg" alt="First page of the EMNLP 2025 Findings paper"><code class="media-caption">first page · On the Effectiveness of Prompt-Moderated LLMs for Math Tutoring at the Tertiary Level</code>'
-      },
-      emnist: {
-        kicker: 'deep learning · computer vision', title: 'EMNIST character recognition',
-        simple: 'Handwritten digits and letters, 4 CNN backbones, Optuna-tuned — and a modular classifier that first guesses "digit, upper or lower?" before the exact character.',
-        metrics: [['83.6%','best test accuracy (ResNet50)'],['4','backbones compared'],['50','Optuna trials per study']],
-        question: 'How far do ImageNet backbones transfer to tiny 28×28 grayscale characters — and does adding a coarse routing head (digit / upper / lower) help with the classic O-vs-0, l-vs-1 confusion?',
-        built: ['Balanced train/val/test splits from the official EMNIST Balanced data (torchvision)', 'Transfer learning with ResNet18, ResNet50, EfficientNet-B0 and ConvNeXt-Tiny adapted to 1-channel input', 'Modular classifier: character head + auxiliary superclass routing head', 'Optuna HPO over learning rate, batch size, dropout and LR decay; AdamW, label smoothing, early stopping, mixed precision', 'Turned the coursework notebook into a package with CLI, configs, smoke tests and CI'],
-        findings: 'ResNet50 83.6%, ResNet18 83.4%, modular ResNet18 82.9%, EfficientNet-B0 81.2%. The routing head did not beat the plain backbone; the confusion matrix shows the remaining errors cluster in look-alike pairs.',
-        limits: 'Results are from the original university run; bigger backbones barely move the needle, look-alike characters set the ceiling.',
-        stack: ['PyTorch','torchvision','Optuna','CLI + CI'],
-        links: [['source on GitHub','https://github.com/ScDomi/emnist-deep-learning-showcase']],
-        media: '<div class="modal-gallery"><img src="assets/projects/emnist/confusion_matrix_resnet18.png" alt="ResNet18 confusion matrix on EMNIST"><img src="assets/projects/emnist/hpo_trial_search.png" alt="Optuna hyperparameter search trials"></div><code class="media-caption">left: ResNet18 confusion matrix · right: Optuna trial search</code>'
-      },
-      renewables: {
-        kicker: 'data analytics · energy', title: 'Germany\u2019s energy transition in data',
-        simple: 'Six years of German electricity data (2018–2023), 3.66 M registered solar installations and local weather — cleaned, joined and turned into a baseline solar forecast.',
-        metrics: [['2018–23','daily generation data'],['3.66 M','PV systems analysed'],['7-day','solar forecast']],
-        question: 'How did Germany\u2019s electricity mix shift between 2018 and 2023, and how much of solar output is explained by weather vs. installed capacity?',
-        built: ['Cleaned multi-year net-generation data; investigated NaN structure instead of dropping rows', 'Tracked the renewable share and the nuclear phase-out down to the last shutdown in April 2023', 'Joined historical weather (sunshine, shortwave radiation, daylight) and tested correlations with solar output', 'Analysed the Marktstammdatenregister: PV build-out per state, capacity distribution, subsidy-driven installation waves', 'Built a regression baseline and forecast a week of daily solar generation'],
-        findings: 'Renewables rose from roughly 40% to about 60% of net generation while total generation fell. Day-to-day solar output follows sunshine and radiation; installed capacity mainly lifts the seasonal ceiling year over year.',
-        limits: 'Coursework-scale model: a simple regression baseline, no probabilistic forecast, weather from a single station (Amberg).',
-        stack: ['pandas','scikit-learn','Plotly / Matplotlib','Folium / GeoJSON'],
-        links: [['notebook on GitHub','https://github.com/ScDomi/renewable-energy-analytics']],
-        media: '<div class="modal-gallery"><img src="assets/projects/energy/electricity-mix.png" alt="Renewable vs non-renewable electricity in Germany 2018-2023"><img src="assets/projects/energy/pv-installed.png" alt="Installed PV capacity per year since 2000"></div><code class="media-caption">left: renewable vs. fossil share per year · right: PV capacity installed per year since 2000</code>'
-      },
-      rl: {
-        kicker: 'reinforcement learning · control', title: 'DQN racing agent',
-        simple: 'An agent that only sees raw pixels from a racing game and has to learn steering purely from reward — no labels, no rules.',
-        metrics: [['84×84','stacked grayscale frames'],['5','discrete actions'],['DDQN','target estimation']],
-        question: 'Can a compact value-based agent learn a usable driving policy in Gymnasium CarRacing-v3 from pixels alone, with a continuous control problem squeezed into five actions?',
-        built: ['Frame pipeline: RGB → grayscale → 84×84 → 4-frame stack so the network can perceive motion', 'Compact CNN Q-network with replay memory and Double-DQN-style target updates', 'Epsilon-greedy exploration schedule, checkpointing and a separate evaluation CLI', 'Refactored a Windows/Gym prototype into a clean, installable Gymnasium project'],
-        findings: 'The training loop learns and checkpoints reliably; the reward curve shows the agent moving from random flailing towards staying on track.',
-        limits: 'Short training runs, not a solved benchmark. Next step: longer training plus a trained-vs-random GIF comparison.',
-        stack: ['PyTorch','Gymnasium','Box2D','DQN'],
-        links: [['source on GitHub','https://github.com/ScDomi/rl-car-racing-dqn']],
-        media: '<img class="wide-shot" src="assets/projects/rl/training-results.png" alt="DQN training reward curve"><code class="media-caption">training reward over episodes</code>'
-      },
-      foundations: {
-        kicker: 'algorithms · logic · simulation', title: 'CS foundations, 4 languages',
-        simple: 'The unglamorous layer under the ML work: prime sieves, game AI, constraint solving and cellular automata — each in the language that fits the problem.',
-        metrics: [['4','languages: Java · Prolog · C++ · Python'],['7','self-contained projects'],['CLP(FD)','Sudoku 4×4 → 9×9']],
-        question: 'Can I solve the same class of problems in very different paradigms — imperative, object-oriented, logic programming — instead of reaching for Python every time?',
-        built: ['Java: Sieve of Eratosthenes & Atkin plus a concurrent prime checker; Tic-Tac-Toe with a smarter computer player', 'Prolog: Sudoku as pure constraint logic (CLP(FD)) for 4×4, 6×6 and 9×9 grids', 'C++: warehouse/inventory domain model with class hierarchies and file I/O', 'Python: classic search algorithms, Connect-Four experiments and multi-colour Turmites (Langton\u2019s ant generalised)'],
-        findings: 'Turmites are the fun part: a 2-line rule per ant produces highways, spirals and chaos — the pictures on the left are all generated from that.',
-        limits: 'Older study projects, kept close to the original. A foundations snapshot, not a library.',
-        stack: ['Java','Prolog','C++','Python'],
-        links: [['source on GitHub','https://github.com/ScDomi/math-cs-foundations']],
-        media: '<img class="wide-shot" src="assets/projects/foundations/turmites-20-ants.jpg" alt="Turmites simulation with 20 ants"><div class="modal-gallery"><img src="assets/projects/foundations/turmites-4-colors.jpg" alt="Turmites with 4 colours"><img src="assets/projects/foundations/turmites-8-colors.jpg" alt="Turmites with 8 colours"></div><code class="media-caption">Turmites: 20 ants · 4-colour rule · 8-colour rule</code>'
-      }
-    };
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    document.querySelectorAll('.project-card[data-project]').forEach(card => {
-      const p = projects[card.dataset.project];
-      if (!p) return;
-      const target = p.links?.[0]?.[1];
-      card.classList.toggle('has-github', Boolean(target));
-      card.classList.toggle('repo-pending', !target);
-      card.setAttribute('aria-label', `${p.title} — open project details`);
-    });
-    const dialog = document.getElementById('project-dialog');
-    const closeBtn = dialog.querySelector('.dialog-close');
-    window.openProject = function openProject(key) {
-      const p = projects[key];
-      if (!p) return;
-      const $ = id => document.getElementById(id);
-      $('dialog-kicker').textContent = p.kicker;
-      $('dialog-title').textContent = p.title;
-      $('dialog-simple').textContent = p.simple;
-      $('dialog-metrics').innerHTML = p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('');
-      $('dialog-question').textContent = p.question;
-      $('dialog-built').innerHTML = p.built.map(x => `<li>${esc(x)}</li>`).join('') + (p.findings ? `<li class="pd-finding"><strong>result:</strong> ${esc(p.findings)}</li>` : '');
-      $('dialog-limits').textContent = p.limits;
-      $('dialog-stack').innerHTML = p.stack.map(x => `<span>${esc(x)}</span>`).join('');
-      $('dialog-links').innerHTML = p.links.map(([l, u], i) => `<a class="${i ? 'pd-link-ghost' : 'pd-link'}" href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} →</a>`).join('');
-      $('dialog-media').innerHTML = p.media;
-      dialog.scrollTop = 0;
-      dialog.showModal();
-    };
-    closeBtn.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = matchMedia('(max-width: 760px)').matches, coarsePointer = matchMedia('(pointer: coarse)').matches;
+    if (isMobile || coarsePointer) document.querySelectorAll('#cursor-orb, #cursor-system').forEach(n => n.remove());
     const orb = document.getElementById('cursor-orb');
     window.addEventListener('pointermove', (e) => {
       document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
@@ -395,240 +301,6 @@
         requestAnimationFrame(chase);
       })();
     })();
-
-    const scrollPercent = document.getElementById('scroll-percent');
-    function updateScrollInterface(){
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / max));
-      document.documentElement.style.setProperty('--scroll', progress.toFixed(4));
-      document.documentElement.style.setProperty('--scroll-deg', `${(progress * 360).toFixed(1)}deg`);
-      document.body.classList.toggle('spine-muted', progress > .32);
-      if (scrollPercent) scrollPercent.textContent = String(Math.round(progress * 100)).padStart(2, '0');
-      const termScroll = document.getElementById('term-scroll');
-      const termFocus = document.getElementById('term-focus');
-      if (termScroll) termScroll.textContent = String(Math.round(progress * 100)).padStart(2, '0');
-      if (termFocus) termFocus.textContent = progress > .72 ? 'logic' : progress > .45 ? 'evidence' : progress > .18 ? 'artifacts' : 'surface';
-      const depth = document.getElementById('depth-readout');
-      if (depth) depth.textContent = (progress * 7.777).toFixed(3).padStart(6, '0');
-      const hud = document.getElementById('hud-state');
-      if (hud) hud.textContent = progress > .72 ? 'map:expanded' : progress > .38 ? 'artifacts:streaming' : progress > .14 ? 'core:opening' : 'signal:clean';
-    }
-    updateScrollInterface();
-    let scrollUiTick = false;
-    window.addEventListener('scroll', () => {
-      if (scrollUiTick) return;
-      scrollUiTick = true;
-      requestAnimationFrame(() => { scrollUiTick = false; updateScrollInterface(); });
-    }, { passive: true });
-    window.addEventListener('resize', updateScrollInterface);
-
-    const canvas = document.getElementById('field-canvas');
-    const ctx = canvas?.getContext('2d');
-    const particles = Array.from({ length: lowPower ? 32 : 46 }, (_, i) => ({
-      x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .25,
-      vx: (Math.random() - .5) * .00045, vy: (Math.random() - .5) * .00036,
-      a: Math.random() * .42 + .08
-    }));
-    function renderField(){
-      if (!ctx || !canvas) return;
-      const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
-        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-      }
-      ctx.clearRect(0,0,w,h);
-      for (const p of particles) {
-        p.x = (p.x + p.vx + 1) % 1; p.y = (p.y + p.vy + 1) % 1;
-        ctx.beginPath(); ctx.fillStyle = `rgba(216,199,255,${p.a})`; ctx.arc(p.x*w, p.y*h, p.r, 0, Math.PI*2); ctx.fill();
-      }
-      for (let i=0;i<particles.length;i++) for (let j=i+1;j<particles.length;j++) {
-        const a=particles[i], b=particles[j], dx=(a.x-b.x)*w, dy=(a.y-b.y)*h, dist=Math.hypot(dx,dy);
-        if (dist < 120) { ctx.strokeStyle=`rgba(143,77,255,${(1-dist/120)*.12})`; ctx.lineWidth=.7; ctx.beginPath(); ctx.moveTo(a.x*w,a.y*h); ctx.lineTo(b.x*w,b.y*h); ctx.stroke(); }
-      }
-      if (!document.hidden) requestAnimationFrame(renderField);
-    }
-    if (ambientFx) renderField();
-
-    const sparkCanvas = document.getElementById('spark-canvas');
-    const sparkCtx = sparkCanvas?.getContext('2d');
-    // fewer, fainter sparks on mobile/low power — the 3D swarm carries the effect
-    const sparks = Array.from({ length: lowPower ? 12 : (isMobile ? 22 : 64) }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), s: Math.random() * 1.6 + .5, a: Math.random() * (lowPower ? .2 : .4) + .05 }));
-    function renderSparks(){
-      if (!sparkCanvas || !sparkCtx) return;
-      const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5), w = sparkCanvas.clientWidth, h = sparkCanvas.clientHeight;
-      if (sparkCanvas.width !== Math.floor(w*dpr) || sparkCanvas.height !== Math.floor(h*dpr)) { sparkCanvas.width=Math.floor(w*dpr); sparkCanvas.height=Math.floor(h*dpr); sparkCtx.setTransform(dpr,0,0,dpr,0,0); }
-      sparkCtx.clearRect(0,0,w,h);
-      const scroll = Number(getComputedStyle(document.documentElement).getPropertyValue('--scroll')) || 0;
-      for (const p of sparks) {
-        p.y = (p.y + .0007 + p.z*.0016 + scroll*.0005) % 1;
-        const x = p.x*w + Math.sin((p.y+scroll)*8+p.z*5)*28;
-        const y = p.y*h;
-        const grad = sparkCtx.createRadialGradient(x,y,0,x,y,p.s*6);
-        grad.addColorStop(0, `rgba(216,199,255,${p.a})`); grad.addColorStop(.4, `rgba(185,101,255,${p.a*.4})`); grad.addColorStop(1, 'rgba(185,101,255,0)');
-        sparkCtx.fillStyle = grad; sparkCtx.beginPath(); sparkCtx.arc(x,y,p.s*6,0,Math.PI*2); sparkCtx.fill();
-      }
-      if (!document.hidden) requestAnimationFrame(renderSparks);
-    }
-    if (ambientFx) renderSparks();
-
-    const matrixCanvas = document.getElementById('matrix-canvas');
-    const matrixCtx = matrixCanvas?.getContext('2d');
-    const glyphs = '01{}[]<>/\\$#λΣΔrootforktruthrulesdefaults';
-    let matrixDrops = [], matrixFrame = 0;
-    function renderMatrix(){
-      if (!matrixCanvas || !matrixCtx) return;
-      if (lowPower || ++matrixFrame % 3) { if (!document.hidden) requestAnimationFrame(renderMatrix); return; }
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25), w = matrixCanvas.clientWidth, h = matrixCanvas.clientHeight;
-      if (matrixCanvas.width !== Math.floor(w*dpr) || matrixCanvas.height !== Math.floor(h*dpr)) {
-        matrixCanvas.width=Math.floor(w*dpr); matrixCanvas.height=Math.floor(h*dpr); matrixCtx.setTransform(dpr,0,0,dpr,0,0);
-        matrixDrops = Array.from({length: Math.ceil(w/24)}, () => Math.random()*h);
-      }
-      matrixCtx.fillStyle = 'rgba(3,3,4,.075)'; matrixCtx.fillRect(0,0,w,h);
-      matrixCtx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
-      matrixCtx.textAlign = 'center';
-      const scroll = Number(getComputedStyle(document.documentElement).getPropertyValue('--scroll')) || 0;
-      matrixDrops.forEach((y,i) => {
-        const x = i*24 + 12;
-        const ch = glyphs[Math.floor(Math.random()*glyphs.length)];
-        matrixCtx.fillStyle = Math.random() > .965 ? 'rgba(255,255,255,.75)' : `rgba(185,101,255,${.08 + scroll*.18})`;
-        matrixCtx.fillText(ch, x, y);
-        matrixDrops[i] = y > h + Math.random()*900 ? -20 : y + 1.2 + scroll*2.2;
-      });
-      if (!document.hidden) requestAnimationFrame(renderMatrix);
-    }
-    if (ambientFx) renderMatrix();
-
-
-    if (fullFx && window.gsap && window.ScrollTrigger && !isMobile) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.defaults({ ease: 'none' });
-      gsap.fromTo('.artifact-field-shell', { scale: .86, y: 120, opacity: .25, filter: 'blur(18px)' }, {
-        scale: 1, y: 0, opacity: 1, filter: 'blur(0px)',
-        scrollTrigger: { trigger: '#artifacts', start: 'top 85%', end: 'top 22%', scrub: .9 }
-      });
-      gsap.from('.artifact-field .project-card', {
-        y: 120, opacity: 0, rotateX: 24, stagger: .07, duration: 1,
-        scrollTrigger: { trigger: '.artifact-field-shell', start: 'top 70%', end: 'top 20%', scrub: .8 }
-      });
-    }
-
-
-    // Section entrance fade-up
-    (function sectionFadeUp(){
-      if (reduceMotion) return;
-      const sections = document.querySelectorAll('.section:not(#interface)');
-      sections.forEach(s => s.classList.add('section-hidden'));
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('section-hidden');
-            entry.target.classList.add('section-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      sections.forEach(s => obs.observe(s));
-    })();
-
-    // LeetCode counter animation with stagger
-    (function lcCounter(){
-      if (reduceMotion) return;
-      const totalEl = document.getElementById('lc-total');
-      const easyEl = document.getElementById('lc-easy');
-      const medEl = document.getElementById('lc-medium');
-      const hardEl = document.getElementById('lc-hard');
-      if (!totalEl) return;
-      // Fetch live stats when available; fall back to the last verified profile values.
-      const FALLBACK = { total:645, easy:68, medium:342, hard:235 };
-      let targets = { ...FALLBACK };
-      let animated = false;
-      const easeOutQuad = t => t * (2 - t);
-
-      // Update progress bar segments proportionally
-      function updateBar(t) {
-        const tot = t.total || 1;
-        const eBar = document.querySelector('.lc-bar .lc-bar-seg.easy');
-        const mBar = document.querySelector('.lc-bar .lc-bar-seg.medium');
-        const hBar = document.querySelector('.lc-bar .lc-bar-seg.hard');
-        if (eBar) eBar.style.width = (t.easy / tot * 100).toFixed(1) + '%';
-        if (mBar) mBar.style.width = (t.medium / tot * 100).toFixed(1) + '%';
-        if (hBar) hBar.style.width = (t.hard / tot * 100).toFixed(1) + '%';
-      }
-        // Update flavor text count (removed - no terminal panel)
-      function updateFlavorCount(n) {}
-
-      (async () => {
-        try {
-          const res = await fetch('https://leetcode-stats.tashif.codes/ScDomi', { signal: AbortSignal.timeout(5000) });
-          if (res.ok) {
-            const d = await res.json();
-            targets = {
-              total:  d.totalSolved    || FALLBACK.total,
-              easy:   d.easySolved     || FALLBACK.easy,
-              medium: d.mediumSolved   || FALLBACK.medium,
-              hard:   d.hardSolved     || FALLBACK.hard,
-            };
-            const rankEl = document.getElementById('lc-rank');
-            if (rankEl && d.ranking) rankEl.textContent = '#' + Number(d.ranking).toLocaleString('en');
-            // Compute Top X%
-            const topPctEl = document.getElementById('lc-top-pct');
-            if (topPctEl && d.ranking) {
-              const pct = d.ranking / 700000 * 100;
-              topPctEl.textContent = pct < 0.1
-                ? 'Top <0.1%'
-                : 'Top ' + (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + '%';
-            }
-          }
-        } catch (_) { /* network error or timeout — use fallback */ }
-        updateBar(targets);
-        updateFlavorCount(targets.total);
-        // Update chip labels with live numbers
-        const easyEl2  = document.getElementById('lc-easy');
-        const medEl2   = document.getElementById('lc-medium');
-        const hardEl2  = document.getElementById('lc-hard');
-        const totalEl2 = document.getElementById('lc-total');
-        if (!animated) {
-          // Pre-fill so they don't stay at 0 if section already in view before fetch
-          if (reduceMotion) {
-            if (totalEl2) totalEl2.textContent = targets.total;
-            if (easyEl2)  easyEl2.textContent  = targets.easy;
-            if (medEl2)   medEl2.textContent   = targets.medium;
-            if (hardEl2)  hardEl2.textContent  = targets.hard;
-          }
-        }
-      })();
-      function countUp(el, target, delay, duration, onDone){
-        setTimeout(() => {
-          const start = performance.now();
-          function step(now){
-            const p = Math.min((now - start) / duration, 1);
-            el.textContent = Math.round(easeOutQuad(p) * target);
-            if (p < 1) requestAnimationFrame(step);
-            else { el.textContent = target; onDone?.(); }
-          }
-          requestAnimationFrame(step);
-        }, delay);
-      }
-      function pulseChip(sel){
-        const c = document.querySelector(sel);
-        if (c) { c.classList.add('chip-pulsed'); setTimeout(() => c.classList.remove('chip-pulsed'), 700); }
-      }
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !animated) {
-            animated = true; obs.disconnect();
-            countUp(totalEl, targets.total, 0, 1200);
-            countUp(easyEl, targets.easy, 0, 1200, () => pulseChip('.lc-chip.easy'));
-            countUp(medEl, targets.medium, 100, 1200, () => pulseChip('.lc-chip.medium'));
-            countUp(hardEl, targets.hard, 200, 1200, () => pulseChip('.lc-chip.hard'));
-          }
-        });
-      }, { threshold: 0.4 });
-      const section = document.getElementById('competitive');
-      if (section) obs.observe(section);
-    })();
-
-    // cookie consent: opt-in local memory only, no tracking without a yes
     (function cookieConsent(){
       const box = document.getElementById('cookie-consent');
       if (!box) return;
@@ -645,8 +317,9 @@
       document.getElementById('cookie-decline')?.addEventListener('click', () => set('essential'));
       window.scryxConsent = stored || 'unset';
     })();
+    // only one work item open at a time
+    document.querySelectorAll('.v3-work details').forEach(d => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('.v3-work details[open]').forEach(o => o !== d && (o.open = false)); }));
   </script>
-  <script src="assets/premium-interaction.js?v=identity-statement-1" defer></script>
   <script src="assets/navigation.js?v=nav-maths-1"></script>
 </body>
 </html>
