@@ -1,6 +1,9 @@
 import { start, morph, setWord, still, view } from './glyphs.js';
 import { initBuild } from './build.js';
 import { initRace } from './race.js';
+import { initLetters } from './letters.js';
+import { initEnergy } from './energy.js';
+import { initAnts } from './ants.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 
@@ -32,11 +35,11 @@ $('name').oninput = () => { setWord($('name').value.trim() || 'domi'); morph('wo
 $('name').onkeydown = e => { if (e.key === 'Enter') $('go').click(); };
 
 /* ---------- chapters: whichever section holds the middle of the screen owns the glyphs ---------- */
-const build = initBuild(), race = initRace();
+const build = initBuild(), race = initRace(), letters = initLetters(), energy = initEnergy(), ants = initAnts();
 const chapters = {
   hero: { enter: heroShape },
   build: { enter() { morph('raster', $('build')); build.enter(); }, leave: build.leave },
-  race: { enter: race.enter, leave: race.leave },
+  race, letters, energy, ants,
   end: { enter() { setWord('scryx'); morph('word', $('end')); } }
 };
 const list = Object.keys(chapters).map(id => [id, $(id)]);

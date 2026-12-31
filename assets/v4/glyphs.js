@@ -120,6 +120,8 @@ export function morph(name, section, quick) {
   for (let i = 0; i < N; i++) del[i] = quick || still ? 0 : name === 'figure' ? (1 - (fy[i] / D.rows + .5)) * 420 + R[i] * 380 : R[i] * 340;
   if (still || first) { cx = gx; cy = gy; pos.set(tgt); col.set(tcol); vel.fill(0); size = tsize; first = false; }
 }
+/** Lay the current shape out again after its data changed. */
+export function refresh() { if (view.ok && anchor) { tsize = shapes[mode].lay(set, view); if (still) { pos.set(tgt); col.set(tcol); } } }
 function measure() { view.W = anchor.clientWidth; view.H = anchor.clientHeight; view.desk = innerWidth >= 860; }
 function place() { [gx, gy] = shapes[mode].at(view); }
 function resize() {
@@ -206,6 +208,7 @@ function frame(now) {
     flow += dt * .9; const u = flow % 1, f = Math.floor(flow);
     for (let i = 0; i < N; i++) { const j = i * 3, m = (i + f) % (N - 1) * 3; for (let q = 0; q < 3; q++) tgt[j + q] = mix(lor[m + q], lor[m + 3 + q], u); }
   }
+  if (S.live) { S.live(tcol, dt, ch, base); if (still) col.set(tcol); }
   const up = S.rise, rad = view.desk ? 95 : 70, mx = P.x - cx, my = P.y - cy - top, cr = Math.cos(ry), sr = Math.sin(ry), damp = Math.pow(up ? .985 : .8, dt);
   const hot = P.on && mode !== 'wall' && !still && !S.calm;
   for (let i = 0; i < N; i++) {

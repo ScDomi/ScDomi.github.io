@@ -128,6 +128,8 @@ All files in `assets/brand/`, `assets/projects/`, and `assets/about-*.svg` are o
 | Lenis | ✅ | MIT | None |
 | MathJax | ✅ | Apache 2.0 | None |
 | Martian Mono (`assets/v4/martian-mono.woff2`, Latin subset from Google Fonts) | ✅ | SIL OFL 1.1, The Martian Mono Project Authors | Attribution in this file ✅ |
+| Electricity data (`assets/v4/energy-data.js`, daily net generation 2018 to 2023 summed per week) | ✅ | CC BY 4.0 as stated by the Energy-Charts API, Energy-Charts.info, Fraunhofer ISE | Credited on the page and here ✅ |
+| Letter network (`assets/v4/letters.json`, own weights trained on EMNIST Letters; Cohen, Afshar, Tapson, van Schaik 2017, NIST) | ✅ | Own work, no dataset images included | Dataset named on the page ✅ |
 | Glyph brain (`assets/v4/glyph-data.js`, points sampled from brain.obj) | ✅ | CC BY 4.0 (BodyParts3D/DBCLS) | Attribution in this file ✅ |
 
 ---

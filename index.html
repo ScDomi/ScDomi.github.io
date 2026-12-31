@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png">
   <link rel="preload" href="/assets/v4/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/v4/scryx.css?v=1">
+  <link rel="stylesheet" href="/assets/v4/scryx.css?v=2">
   <script>document.documentElement.classList.add('js','boot')</script>
 </head>
 <body>
@@ -85,6 +85,92 @@ I take systems apart.</h1>
       </details>
     </section>
 
+    <section class="chapter race" id="letters">
+      <div class="race-head">
+        <h2>Write a letter. Badly.</h2>
+        <p>A small network guesses what you meant while you are still drawing. The messy ones are the interesting part.</p>
+      </div>
+      <div class="desk">
+        <div class="pad" id="pad"><canvas id="ink" aria-label="Drawing pad. Draw one letter from A to Z."></canvas><p id="pad-msg" aria-live="polite"></p></div>
+        <div class="guess" id="guess"><p class="sr" id="guess-say" aria-live="polite"></p></div>
+        <ol class="bars" id="bars" aria-label="Best guesses"></ol>
+      </div>
+      <div class="race-bar">
+        <p class="aside" id="doubt">&nbsp;</p>
+        <div class="acts"><button class="go" id="wipe" type="button">Clear</button></div>
+      </div>
+      <details class="inside" id="letters-inside">
+        <summary>Open it up</summary>
+        <div class="inside-body">
+          <div>
+            <p>Your drawing shrinks to 28 by 28 pixels. Twelve small filters look for edges and curves, 24 more combine them, and the last layer votes for a letter. The picture shows what the first twelve see right now.</p>
+            <p>I trained this one for the page on 114,400 handwritten letters from EMNIST. On letters it had never seen it gets <b id="net-acc"></b> right. Everything runs in your browser, nothing you draw is sent anywhere.</p>
+            <p>The full project is bigger: digits and capital letters, four larger PyTorch models, tuned with Optuna. The best, a ResNet50, reached 83.6% there. The two numbers come from different tasks, so don't compare them. <a href="https://github.com/ScDomi/emnist-deep-learning-showcase" target="_blank" rel="noreferrer">See it on GitHub</a></p>
+          </div>
+          <figure><canvas id="maps" width="504" height="168" aria-hidden="true"></canvas><figcaption>What the first twelve filters see, live.</figcaption></figure>
+        </div>
+      </details>
+    </section>
+
+    <section class="chapter race" id="energy">
+      <div class="race-head">
+        <h2>Six years of electricity in one swipe.</h2>
+        <p>All the power Germany made from 2018 to 2023, week by week. Drag through it and watch what goes out.</p>
+      </div>
+      <div class="arena river" id="river"><canvas id="river-line" aria-hidden="true"></canvas></div>
+      <input class="scrub" id="scrub" type="range" min="0" max="312" value="312" aria-label="Week">
+      <div class="race-bar power">
+        <div class="now"><p class="now-date" id="e-date"></p><p class="now-share"><b id="e-share"></b> renewable</p></div>
+        <ul class="mix" id="mix"></ul>
+        <div class="acts">
+          <button class="alt" type="button" data-week="275">Nuclear ends</button>
+          <button class="alt" type="button" data-week="311">Windiest week</button>
+          <button class="alt" type="button" data-week="282">Sunniest week</button>
+        </div>
+      </div>
+      <details class="inside">
+        <summary>Open it up</summary>
+        <div class="inside-body">
+          <div>
+            <p>In 2018, 39% of this electricity was renewable. In 2023 it was 60%. Part of that is more wind and sun, part of it is that Germany made about a fifth less electricity overall.</p>
+            <p>This is net generation without pumped storage. My notebook has the rest: missing values that turned out to mean something, how sunshine explains solar power, and a small forecast with its limits written next to it. <a href="https://github.com/ScDomi/renewable-energy-analytics" target="_blank" rel="noreferrer">See it on GitHub</a></p>
+          </div>
+          <p class="source">Data: <a href="https://www.energy-charts.info/" target="_blank" rel="noreferrer">Energy-Charts, Fraunhofer ISE</a>, CC BY 4.0. Daily values summed per week. Retrieved for this page, so a few totals differ slightly from the notebook.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="chapter race" id="ants">
+      <div class="race-head">
+        <h2>Two lines of rules. No plan. Look.</h2>
+        <p>An ant walks over my code. It reads the colour under it, turns, rewrites it and takes one step. That's all. Tap to drop another ant.</p>
+      </div>
+      <div class="arena soil" id="soil"><canvas id="ant-marks" aria-label="Ants colouring a grid of characters"></canvas></div>
+      <div class="race-bar">
+        <div class="rules" id="rules" role="group" aria-label="The rule. Tap a colour to flip its turn."></div>
+        <dl>
+          <div><dt>Steps</dt><dd id="a-steps">0</dd></div>
+          <div><dt>Ants</dt><dd id="a-count">1</dd></div>
+        </dl>
+        <div class="acts">
+          <button class="go" id="a-random" type="button">Surprise me</button>
+          <button class="alt" id="a-reset" type="button">Start over</button>
+          <button class="alt" id="a-fast" type="button" aria-pressed="false">Faster</button>
+        </div>
+      </div>
+      <details class="inside">
+        <summary>Open it up</summary>
+        <div class="inside-body">
+          <div>
+            <p>Each colour stands for one instruction: turn left or turn right. Then the ant moves the cell on to the next colour. The famous version has two colours. It makes a mess for about ten thousand steps and then, without being told, starts building a straight road.</p>
+            <p>The rule it starts with here, left left right right, comes from my first semesters. It grows a pattern that mirrors itself. The edges wrap around, so an ant that leaves on the right comes back on the left.</p>
+            <p>I wrote the original in Python, with three, four and eight colours and up to twenty ants. <a href="https://github.com/ScDomi/math-cs-foundations" target="_blank" rel="noreferrer">See it on GitHub</a></p>
+          </div>
+          <pre class="code" id="ant-code"></pre>
+        </div>
+      </details>
+    </section>
+
     <section class="chapter end" id="end">
       <div class="shade"></div>
       <div class="words">
@@ -101,6 +187,6 @@ I take systems apart.</h1>
       </div>
     </section>
   </main>
-  <script type="module" src="/assets/v4/main.js?v=1"></script>
+  <script type="module" src="/assets/v4/main.js?v=2"></script>
 </body>
 </html>
