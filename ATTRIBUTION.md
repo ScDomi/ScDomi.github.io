@@ -127,7 +127,9 @@ All files in `assets/brand/`, `assets/projects/`, and `assets/about-*.svg` are o
 | GSAP | ✅ Non-commercial | GSAP Standard | Verify if commercial use arises |
 | Lenis | ✅ | MIT | None |
 | MathJax | ✅ | Apache 2.0 | None |
+| Martian Mono (`assets/v4/martian-mono.woff2`, Latin subset from Google Fonts) | ✅ | SIL OFL 1.1, The Martian Mono Project Authors | Attribution in this file ✅ |
+| Glyph brain (`assets/v4/glyph-data.js`, points sampled from brain.obj) | ✅ | CC BY 4.0 (BodyParts3D/DBCLS) | Attribution in this file ✅ |
 
 ---
 
-*Last updated: 2026-11-02*
+*Last updated: 2026-12-31*

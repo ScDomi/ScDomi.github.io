@@ -1,325 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scryx / ScDomi</title>
-  <meta name="description" content="scryx — surface of the machine. Dominik Schwägerl: live math & ML labs, peer-reviewed LLM-in-education research, and the systems behind them." />
-  <meta property="og:title" content="scryx / inside, made visible" />
-  <meta property="og:description" content="Live labs, an EMNLP 2025 paper, and honest project write-ups." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://scdomi.github.io/" />
-  <meta property="og:image" content="https://scdomi.github.io/assets/brand/scryx-lockup.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png" />
-  <link rel="stylesheet" href="assets/style.css?v=dialog-v2" />
-  <link rel="stylesheet" href="assets/home-v3.css?v=2" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>scryx / Domi takes systems apart</title>
+  <meta name="description" content="Dominik Schwagerl. AI, maths and code you can touch: draw a track and watch AI learn it, break four rules, read the paper.">
+  <meta property="og:title" content="scryx / inside, made visible">
+  <meta property="og:description" content="Break a rule. Draw a track. Watch AI learn it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scdomi.github.io/">
+  <meta property="og:image" content="https://scdomi.github.io/assets/brand/scryx-lockup.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png">
+  <link rel="preload" href="/assets/v4/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/v4/scryx.css?v=1">
+  <script>document.documentElement.classList.add('js','boot')</script>
 </head>
-<body class="home-scryx home-v3">
-  <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
-  <div class="cursor-system" id="cursor-system" aria-hidden="true">
-    <div class="cursor-ring" id="cursor-ring"></div>
-    <div class="cursor-reticle" id="cursor-reticle">
-      <i class="c-dot"></i><i class="c-arm n"></i><i class="c-arm e"></i><i class="c-arm s"></i><i class="c-arm w"></i>
-      <div class="cursor-meta"><span id="cursor-label"></span><b id="cursor-coords">0000/0000</b></div>
-    </div>
-  </div>
-  <header class="site-header glass-header scryx-nav-shell">
-    <div class="wrap nav-row">
-      <a class="brand brand-mark" href="/"><img src="assets/brand/scryx-sigil-wordmark.jpg" alt="scryx sigil"><span>scryx</span></a>
-      <nav class="nav scryx-nav" id="site-nav-menu" data-site-nav aria-label="Primary navigation">
-        <span class="scryx-nav-indicator" data-nav-indicator aria-hidden="true"></span>
-        <a href="/" data-nav="home">Home</a>
-        <a href="/systems/" data-nav="systems">Systems</a>
-        <a href="/maths/" data-nav="maths">Maths</a>
-        <a href="/ml/" data-nav="ml">ML</a>
-        <a href="/dl/" data-nav="dl">DL</a>
-        <a href="/about/" data-nav="about">About</a>
-      </nav>
-      <div class="scryx-nav-aux">
-        <a class="nav-status" href="#contact"><i></i> open to work</a>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav-menu" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      </div>
-    </div>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="mark" href="#hero">scryx</a>
+    <a class="brief-link" href="/brief/">30-second version</a>
   </header>
 
-  <main class="v3">
-    <!-- 00 / hero -->
-    <section class="v3-hero wrap" id="top">
-      <p class="v3-kicker"><i></i> Dominik Schwägerl · AI M.Sc. · Bavaria</p>
-      <h1>inside,<br><em>made visible.</em></h1>
-      <p class="v3-lead">I build things you can poke at: live math labs, neural nets that train in your browser, and research about how people actually learn with LLMs. If a model can't be inspected, I don't trust it yet.</p>
-      <div class="v3-cta">
-        <a class="v3-btn" href="#labs">try the labs</a>
-        <a class="v3-btn ghost" href="#research">read the paper</a>
-      </div>
-      <dl class="v3-proof">
-        <div><dt>EMNLP 2025</dt><dd>peer-reviewed paper · Findings</dd></div>
-        <div><dt id="lc-total">645</dt><dd>LeetCode solved · <span id="lc-hard">235</span> hard</dd></div>
-        <div><dt>20+</dt><dd>live experiments on this site</dd></div>
-        <div><dt>0</dt><dd>trackers. everything runs locally</dd></div>
-      </dl>
-      <span hidden id="lc-easy">68</span><span hidden id="lc-medium">342</span><span hidden id="lc-rank"></span><span hidden id="lc-top-pct"></span>
-    </section>
-
-    <!-- 01 / labs -->
-    <section class="v3-section wrap" id="labs">
-      <header class="v3-head">
-        <span class="v3-idx">01</span>
-        <div>
-          <h2>Labs you can touch.</h2>
-          <p>Not screenshots. Every preview below runs the real math right now, in your browser. Each one opens a full lab with controls.</p>
+  <main>
+    <section class="chapter hero" id="hero">
+      <div class="shade"></div>
+      <div class="words">
+        <div aria-live="polite">
+          <h1 id="h">I'm Domi.
+I take systems apart.</h1>
+          <p class="sub" id="sub">AI, maths and code, until you can see what is inside. Touch me.</p>
+          <div class="diff" id="diff"></div>
         </div>
-      </header>
-      <div class="v3-labs">
-        <a class="v3-lab" href="/maths/">
-          <canvas data-lab="lorenz" aria-label="Live Lorenz attractor"></canvas>
-          <div class="v3-lab-copy">
-            <span>Maths · chaos</span>
-            <h3>Chaos, with receipts.</h3>
-            <p>GPU Mandelbrot/Julia, the Lorenz attractor, a double pendulum and gradient descent on real surfaces, all with sliders.</p>
-            <b>open lab →</b>
-          </div>
-        </a>
-        <a class="v3-lab" href="/ml/">
-          <canvas data-lab="logreg" aria-label="Live logistic regression training"></canvas>
-          <div class="v3-lab-copy">
-            <span>Machine learning</span>
-            <h3>Same data, different rules.</h3>
-            <p>Four models train live on the same points so you can watch where each one's assumptions break.</p>
-            <b>open lab →</b>
-          </div>
-        </a>
-        <a class="v3-lab" href="/dl/">
-          <canvas data-lab="xor" aria-label="Live neural network solving XOR"></canvas>
-          <div class="v3-lab-copy">
-            <span>Deep learning</span>
-            <h3>Fold space until it works.</h3>
-            <p>XOR solved by real backprop, a digit classifier you draw on, attention as lookup, and a 3D fly-brain connectome.</p>
-            <b>open lab →</b>
-          </div>
-        </a>
-        <a class="v3-lab" href="/systems/">
-          <canvas data-lab="grayscott" aria-label="Live Gray-Scott reaction-diffusion"></canvas>
-          <div class="v3-lab-copy">
-            <span>Complex systems</span>
-            <h3>Simple rules, strange worlds.</h3>
-            <p>Reaction-diffusion PDEs, agent civilizations, and SHA-256 avalanche computed with your browser's own crypto.</p>
-            <b>open lab →</b>
-          </div>
-        </a>
+        <div class="acts">
+          <input id="name" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Your name" placeholder="Your name" hidden>
+          <button class="go" id="go" type="button">Break a rule</button>
+          <a class="alt" id="alt" href="#build">What I build</a>
+        </div>
       </div>
     </section>
 
-    <!-- 02 / research -->
-    <section class="v3-section wrap" id="research">
-      <header class="v3-head">
-        <span class="v3-idx">02</span>
-        <div>
-          <h2>Research.</h2>
-          <p>Peer-reviewed and public, with the dataset released.</p>
-        </div>
-      </header>
-      <article class="v3-paper">
-        <a class="v3-paper-img" href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer"><img src="assets/projects/paper/first-page.jpg" alt="First page of the paper" loading="lazy"></a>
-        <div>
-          <p class="v3-meta">Findings of EMNLP 2025 · ACL Anthology · co-author</p>
-          <h3>Do LLM tutors help students learn maths, or just feel helpful?</h3>
-          <p>We ran a three-phase study with 49 university students: topic review, exercises with different kinds of help, then an exam with <em>no</em> help. We compared a prompt-moderated "tutor" LLM, a plain LLM and a control group with no LLM.</p>
-          <ul class="v3-findings">
-            <li><b>−</b><span>The tutor-style prompt moderation actually <strong>hurt</strong> compared to the plain LLM.</span></li>
-            <li><b>+</b><span>Once help was removed, <strong>both LLM groups beat the control group</strong>, which cuts against the "shallow learning" fear.</span></li>
-            <li><b>↗</b><span>The annotated student–LLM conversations are public as a dataset.</span></li>
-          </ul>
-          <div class="v3-cta">
-            <a class="v3-btn" href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer">ACL Anthology</a>
-            <a class="v3-btn ghost" href="https://aclanthology.org/2025.findings-emnlp.605.pdf" target="_blank" rel="noreferrer">PDF</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 03 / now -->
-    <section class="v3-section wrap" id="now">
-      <header class="v3-head">
-        <span class="v3-idx">03</span>
-        <div>
-          <h2>Building now.</h2>
-          <p>Long-running, private for now. These are the projects I actually think about in the shower.</p>
-        </div>
-      </header>
-      <div class="v3-now">
-        <article>
-          <span class="v3-tag">research · cognition</span>
-          <h3>PSYCHE</h3>
-          <p>A falsification-first test bed for persistent artificial cognition: memory, unresolved pressure, and state that carries over between sessions. Hypotheses get pre-registered before any experiment runs, and failed ones stay in the log.</p>
-          <p class="v3-fine">Functional models are not claims of subjective experience.</p>
-        </article>
-        <article>
-          <span class="v3-tag">simulation · TypeScript</span>
-          <h3>Deep Time</h3>
-          <p>A procedural evolution simulator where tiny interventions reshape a million years of history. It's deterministic and seeded, so every branch of history can be replayed and compared.</p>
-        </article>
-        <article>
-          <span class="v3-tag">agents · infrastructure</span>
-          <h3>Personal agent stack</h3>
-          <p>A self-hosted multi-agent system with model routing, long-term memory, voice and a GPU compute node. It runs my day, and this site is partly built through it.</p>
-        </article>
+    <section class="chapter build" id="build">
+      <p class="build-note" id="build-note">This page isn't finished. Watch.</p>
+      <h2 id="build-h">I make hard things touchable.</h2>
+      <div class="yard" id="yard">
+        <div class="slab bone a"><b>Published at EMNLP 2025</b><span>Do AI tutors help you learn maths, or do they just feel helpful? We tested it with 49 students.</span></div>
+        <div class="slab violet b"><b>Taught university maths</b><span>If you can't explain it, you don't have it yet.</span></div>
+        <div class="slab line c"><b>Siemens</b><span>Nearly two years of turning spreadsheets into working code.</span></div>
+        <div class="slab dark d"><b>AI, all the way</b><span>Bachelor's done. Master's running.</span></div>
       </div>
     </section>
 
-    <!-- 04 / work -->
-    <section class="v3-section wrap" id="work">
-      <header class="v3-head">
-        <span class="v3-idx">04</span>
-        <div>
-          <h2>Shipped work.</h2>
-          <p>Public repos, with the honest numbers and limits included.</p>
-        </div>
-      </header>
-      <div class="v3-work">
-        <details>
-          <summary><span class="v3-w-title">EMNIST character recognition</span><span class="v3-w-num">83.6% <small>test acc</small></span><span class="v3-w-stack">PyTorch · Optuna</span></summary>
-          <div class="v3-w-body">
-            <img src="assets/projects/emnist/confusion_matrix_resnet18.png" alt="ResNet18 confusion matrix" loading="lazy">
-            <div>
-              <p>Four ImageNet backbones (ResNet18/50, EfficientNet-B0, ConvNeXt-Tiny) adapted to 28×28 grayscale characters, plus a modular head that first routes each input to digit, upper or lower case. Optuna HPO with 50 trials, AdamW, label smoothing and mixed precision, packaged with a CLI, configs and CI.</p>
-              <p class="v3-fine">Result: ResNet50 83.6%, and the routing head didn't beat the plain backbone. The confusion matrix shows why: look-alike pairs (O/0, l/1) set the ceiling, not model size.</p>
-              <a href="https://github.com/ScDomi/emnist-deep-learning-showcase" target="_blank" rel="noreferrer">GitHub →</a>
-            </div>
-          </div>
-        </details>
-        <details>
-          <summary><span class="v3-w-title">Germany's energy transition in data</span><span class="v3-w-num">3.66 M <small>PV systems</small></span><span class="v3-w-stack">pandas · sklearn</span></summary>
-          <div class="v3-w-body">
-            <img src="assets/projects/energy/electricity-mix.png" alt="Renewable vs fossil electricity share" loading="lazy">
-            <div>
-              <p>Electricity generation from 2018–2023, the full Marktstammdatenregister of solar installations, and local weather, cleaned, joined and turned into a 7-day solar forecast baseline. It also traces the nuclear phase-out down to the last shutdown in April 2023.</p>
-              <p class="v3-fine">Renewables went from about 40% to about 60% of net generation. Day-to-day solar output follows the weather; installed capacity only raises the ceiling.</p>
-              <a href="https://github.com/ScDomi/renewable-energy-analytics" target="_blank" rel="noreferrer">GitHub →</a>
-            </div>
-          </div>
-        </details>
-        <details>
-          <summary><span class="v3-w-title">DQN racing agent</span><span class="v3-w-num">pixels <small>→ steering</small></span><span class="v3-w-stack">PyTorch · Gymnasium</span></summary>
-          <div class="v3-w-body">
-            <img src="assets/projects/rl/training-results.png" alt="DQN training reward curve" loading="lazy">
-            <div>
-              <p>CarRacing-v3 learned only from reward: grayscale 84×84 frames stacked four deep, a compact CNN Q-network, replay memory and Double-DQN targets, with checkpointing and an eval CLI.</p>
-              <p class="v3-fine">Short training runs, so this isn't a solved benchmark.</p>
-              <a href="https://github.com/ScDomi/rl-car-racing-dqn" target="_blank" rel="noreferrer">GitHub →</a>
-            </div>
-          </div>
-        </details>
-        <details>
-          <summary><span class="v3-w-title">CS foundations in 4 languages</span><span class="v3-w-num">7 <small>projects</small></span><span class="v3-w-stack">Java · Prolog · C++ · Python</span></summary>
-          <div class="v3-w-body">
-            <img src="assets/projects/foundations/turmites-20-ants.jpg" alt="Turmites simulation" loading="lazy">
-            <div>
-              <p>Prime sieves (Eratosthenes, Atkin, concurrent), a Tic-Tac-Toe AI, Sudoku as pure constraint logic in Prolog CLP(FD), a C++ warehouse model, and multi-colour Turmites, where a two-line rule per ant builds highways and chaos.</p>
-              <a href="https://github.com/ScDomi/math-cs-foundations" target="_blank" rel="noreferrer">GitHub →</a>
-            </div>
-          </div>
-        </details>
+    <section class="chapter race" id="race">
+      <div class="race-head">
+        <h2>Draw a track. Watch AI learn it.</h2>
+        <p>Nobody tells these cars how to drive. They crash, the best ones get copied with small mistakes, and the next round does better.</p>
       </div>
+      <div class="arena" id="arena"><canvas id="cars" aria-label="Forty small cars learning to drive a track"></canvas><p id="arena-msg" aria-live="polite"></p></div>
+      <div class="race-bar">
+        <dl>
+          <div><dt>Round</dt><dd id="r-gen">1</dd></div>
+          <div><dt>Still driving</dt><dd id="r-alive">40</dd></div>
+          <div><dt>Best</dt><dd id="r-best">0%</dd></div>
+        </dl>
+        <div class="acts">
+          <button class="go" id="draw" type="button">Draw your own track</button>
+          <button class="alt" id="fast" type="button" aria-pressed="false">Faster</button>
+        </div>
+      </div>
+      <details class="inside" id="race-inside">
+        <summary>Open it up</summary>
+        <div class="inside-body">
+          <div>
+            <p>Each car is a neural network with 90 numbers. It gets seven distances to the edge and its own speed, and answers with steering and throttle. That's all it knows.</p>
+            <p>There is no training data. When a round ends, the seven cars that got furthest are copied, a few of their numbers are nudged at random, and it starts again. It runs in your browser, so your track is really being learned right now.</p>
+            <p>My bigger racing project works differently: it learns from raw pixels with Deep Q-Learning in PyTorch. It isn't a solved benchmark, and the repo says so. <a href="https://github.com/ScDomi/rl-car-racing-dqn" target="_blank" rel="noreferrer">See it on GitHub</a></p>
+          </div>
+          <figure><canvas id="genes" width="450" height="180" aria-hidden="true"></canvas><figcaption>The 90 numbers of the car in front, live.</figcaption></figure>
+        </div>
+      </details>
     </section>
 
-    <!-- 05 / contact -->
-    <section class="v3-section wrap v3-end" id="contact">
-      <p class="v3-doctrine">rules are defaults,<br>not truth.</p>
-      <div class="v3-links">
-        <a href="https://github.com/ScDomi" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="https://leetcode.com/u/ScDomi/" target="_blank" rel="noreferrer">LeetCode ↗</a>
-        <a href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer">Paper ↗</a>
-        <a href="/about/">the inside →</a>
+    <section class="chapter end" id="end">
+      <div class="shade"></div>
+      <div class="words">
+        <h2>rules are defaults, not truth.</h2>
+        <nav class="ways" aria-label="More">
+          <a href="https://aclanthology.org/2025.findings-emnlp.605/" target="_blank" rel="noreferrer">Read the paper</a>
+          <a href="/maths/">Maths lab</a>
+          <a href="/ml/">Machine learning lab</a>
+          <a href="/dl/">Deep learning lab</a>
+          <a href="/systems/">Systems lab</a>
+          <a href="https://github.com/ScDomi" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/scdomi/" target="_blank" rel="noreferrer">Instagram</a>
+        </nav>
       </div>
     </section>
   </main>
-
-
-  <footer class="site-footer"><div class="wrap footer-row"><small>© 2026 Domi</small><small>scryx</small><small>no trackers · built by hand</small></div></footer>
-
-  <div class="cookie-consent" id="cookie-consent" role="dialog" aria-live="polite" aria-label="cookie notice" hidden>
-    <p>this site can remember tiny interface choices locally. no tracking unless you say yes.</p>
-    <div class="cookie-actions">
-      <button type="button" id="cookie-decline">essentials only</button>
-      <button type="button" id="cookie-accept">allow local memory</button>
-    </div>
-  </div>
-
-  <script src="assets/home-v3.js?v=3" defer></script>
-  <script>
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = matchMedia('(max-width: 760px)').matches, coarsePointer = matchMedia('(pointer: coarse)').matches;
-    if (isMobile || coarsePointer) document.querySelectorAll('#cursor-orb, #cursor-system').forEach(n => n.remove());
-    const orb = document.getElementById('cursor-orb');
-    window.addEventListener('pointermove', (e) => {
-      document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--my', `${e.clientY}px`);
-      if (orb) {
-        orb.animate({ transform: `translate(${e.clientX}px, ${e.clientY}px)` }, { duration: 420, fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
-      }
-    }, { passive: true });
-
-    // custom reticle cursor: instant dot/arms, lagging ring, context label + coords
-    (function cursorSystem(){
-      if (isMobile || window.matchMedia('(pointer: coarse)').matches) return;
-      const sys = document.getElementById('cursor-system');
-      const ring = document.getElementById('cursor-ring');
-      const ret = document.getElementById('cursor-reticle');
-      const label = document.getElementById('cursor-label');
-      const coords = document.getElementById('cursor-coords');
-      if (!sys || !ring || !ret) return;
-      let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-      const lag = reduceMotion ? 1 : .16;
-      window.addEventListener('pointermove', (e) => {
-        x = e.clientX; y = e.clientY;
-        sys.classList.add('on');
-        if (coords) coords.textContent = `${String(Math.round(x)).padStart(4, '0')}/${String(Math.round(y)).padStart(4, '0')}`;
-        const hit = e.target.closest?.('a, button, .project-card, .spine-chip, [data-cursor]');
-        let txt = '';
-        if (hit) txt = hit.dataset.cursor || (hit.classList?.contains('spine-chip') ? 'open' : hit.classList?.contains('project-card') ? 'inspect' : hit.tagName === 'A' ? 'jump' : 'exec');
-        else if (window.__spineHoverLabel) txt = window.__spineHoverLabel;
-        if (label) label.textContent = txt;
-        sys.classList.toggle('is-hover', !!hit || !!window.__spineHoverLabel);
-      }, { passive: true });
-      window.addEventListener('pointerdown', () => sys.classList.add('is-down'));
-      window.addEventListener('pointerup', () => sys.classList.remove('is-down'));
-      document.documentElement.addEventListener('mouseleave', () => sys.classList.remove('on'));
-      document.addEventListener('spine-hover', () => {
-        const on = !!window.__spineHoverLabel;
-        if (label && on) label.textContent = window.__spineHoverLabel;
-        sys.classList.toggle('is-hover', on);
-      });
-      (function chase(){
-        rx += (x - rx) * lag; ry += (y - ry) * lag;
-        ret.style.transform = `translate(${x}px, ${y}px)`;
-        ring.style.transform = `translate(${rx}px, ${ry}px)`;
-        requestAnimationFrame(chase);
-      })();
-    })();
-    (function cookieConsent(){
-      const box = document.getElementById('cookie-consent');
-      if (!box) return;
-      const KEY = 'scryxConsent';
-      let stored = null;
-      try { stored = localStorage.getItem(KEY); } catch (e) {}
-      if (!stored) { box.hidden = false; }
-      const set = v => {
-        try { localStorage.setItem(KEY, v); } catch (e) {}
-        window.scryxConsent = v;
-        box.hidden = true;
-      };
-      document.getElementById('cookie-accept')?.addEventListener('click', () => set('allow'));
-      document.getElementById('cookie-decline')?.addEventListener('click', () => set('essential'));
-      window.scryxConsent = stored || 'unset';
-    })();
-    // only one work item open at a time
-    document.querySelectorAll('.v3-work details').forEach(d => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('.v3-work details[open]').forEach(o => o !== d && (o.open = false)); }));
-  </script>
-  <script src="assets/navigation.js?v=nav-maths-1"></script>
+  <script type="module" src="/assets/v4/main.js?v=1"></script>
 </body>
 </html>

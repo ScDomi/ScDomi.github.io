@@ -1,0 +1,11 @@
+.brief{padding:104px var(--gut) 72px;max-width:920px}
+.brief h1{font-size:clamp(36px,9vw,72px)}
+.brief .lead{margin-top:20px;font-size:16px;max-width:58ch}
+.brief h2{font-size:24px;margin:48px 0 12px;color:var(--violet)}
+.brief p{max-width:68ch}.brief p+p{margin-top:8px}
+.brief a{text-underline-offset:5px;text-decoration-color:var(--violet)}.brief a:hover{text-decoration-color:var(--inside)}
+.brief dl{display:grid;gap:18px}
+.brief dt{color:var(--dim)}.brief dd{margin:0;max-width:62ch}
+.brief dd b,.brief dd a{display:block;font-weight:700}
+@media(min-width:700px){.brief dl div{display:grid;grid-template-columns:200px 1fr}}
+@media print{.brief{color:#000}html{background:#fff}.top{display:none}}
